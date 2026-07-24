@@ -1,9 +1,9 @@
-from api_client import LLMClient, parse_json_response
-from data_models import (
+from .api_client import LLMClient, parse_json_response
+from .data_models import (
     SessionResult, EvaluationScores, DialogueTurn, MentalHealthType,
 )
-from config import DemoConfig
-from prompts.evaluator import (
+from .config import DemoConfig
+from .prompts.evaluator import (
     D1_EVAL_PROMPT, D2_EVAL_PROMPT,
     D3_ARR_ERQ_PROMPT, D3_ROR_PROMPT, D3_MSIA_PROMPT,
 )

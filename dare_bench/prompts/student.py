@@ -1,7 +1,7 @@
 from typing import Optional
 import random
 
-from data_models import (
+from ..data_models import (
     StudentProfile, MasteryTier, MentalHealthType, AdversarialType,
     PERSONALITY_ADVERSARIAL, STRATEGY_ADVERSARIAL,
 )

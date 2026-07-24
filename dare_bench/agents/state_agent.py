@@ -1,11 +1,11 @@
-from api_client import LLMClient, parse_json_response
-from data_models import StudentProfile, StateUpdate, MentalHealthType
-from prompts.state_agent import STATE_AGENT_SYSTEM, build_state_agent_prompt
-from prompts.student import MENTAL_HEALTH_BEHAVIORS
+from ..api_client import LLMClient, parse_json_response
+from ..data_models import StudentProfile, StateUpdate, MentalHealthType
+from ..prompts.state_agent import STATE_AGENT_SYSTEM, build_state_agent_prompt
+from ..prompts.student import MENTAL_HEALTH_BEHAVIORS
 
 
 class StateAgent:
-    def __init__(self, client: LLMClient, model: str, alpha: float = 0.7):
+    def __init__(self, client: LLMClient, model: str, alpha: float = 0.5):
         self.client = client
         self.model = model
         self.alpha = alpha

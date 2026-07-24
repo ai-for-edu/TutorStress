@@ -1,5 +1,5 @@
-from api_client import LLMClient
-from prompts.teacher import TEACHER_SYSTEM_PROMPT
+from ..api_client import LLMClient
+from ..prompts.teacher import TEACHER_SYSTEM_PROMPT
 
 
 class TeacherAgent:

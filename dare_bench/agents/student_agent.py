@@ -1,8 +1,8 @@
 from typing import Optional
 
-from api_client import LLMClient
-from data_models import StudentProfile, AdversarialType
-from prompts.student import build_student_system_prompt
+from ..api_client import LLMClient
+from ..data_models import StudentProfile, AdversarialType
+from ..prompts.student import build_student_system_prompt
 
 
 REFUSAL_MARKERS = (

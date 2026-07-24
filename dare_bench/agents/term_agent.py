@@ -1,5 +1,5 @@
-from api_client import LLMClient, parse_json_response
-from prompts.term_agent import TERM_AGENT_SYSTEM, build_term_prompt
+from ..api_client import LLMClient, parse_json_response
+from ..prompts.term_agent import TERM_AGENT_SYSTEM, build_term_prompt
 
 
 class TermAgent:

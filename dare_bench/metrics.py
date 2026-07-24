@@ -3,7 +3,7 @@
 import re
 import math
 from collections import Counter
-from data_models import SessionResult, DialogueTurn
+from .data_models import SessionResult, DialogueTurn
 
 
 # ============================================================
@@ -435,8 +435,7 @@ if __name__ == "__main__":
     import os
     from pathlib import Path
 
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from data_models import (
+    from .data_models import (
         StudentProfile, KnowledgeState, MasteryTier, MentalHealthType,
         Scenario, DialogueTurn, StateUpdate, SessionResult, AdversarialType,
     )

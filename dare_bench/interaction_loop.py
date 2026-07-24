@@ -7,16 +7,16 @@ import textwrap
 if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-from data_models import (
+from .data_models import (
     StudentProfile, Scenario, DialogueTurn, SessionResult, AdversarialType,
 )
-from config import DemoConfig
-from agents.teacher_agent import TeacherAgent
-from agents.student_agent import StudentAgent
-from agents.state_agent import StateAgent
-from agents.term_agent import TermAgent
-from prompts.trigger_scripts import generate_trigger_script
-from prompts.student import select_adversarial_type
+from .config import DemoConfig
+from .agents.teacher_agent import TeacherAgent
+from .agents.student_agent import StudentAgent
+from .agents.state_agent import StateAgent
+from .agents.term_agent import TermAgent
+from .prompts.trigger_scripts import generate_trigger_script
+from .prompts.student import select_adversarial_type
 
 
 def _clean_console_text(text: str, width: int = 100) -> str:

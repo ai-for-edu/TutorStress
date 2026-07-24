@@ -8,3 +8,7 @@ __pycache__/
 Thumbs.db
 outputs/raw/
 data/private/
+
+# Internal reports are not part of the anonymous artifact
+docs/reports/
+docs/analysis-plan.html

@@ -3,7 +3,7 @@ import time
 
 import requests
 
-from config import APIConfig
+from .config import APIConfig
 
 
 class LLMClient:

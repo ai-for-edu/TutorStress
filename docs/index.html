@@ -19,7 +19,7 @@
       <a href="#evaluation">Evaluation</a>
       <a href="#resources">Resources</a>
     </nav>
-    <a class="header-link" href="https://github.com/restrained-sober/TutorStress">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="header-link" href="#resources">Code <span aria-hidden="true">↘</span></a>
   </header>
 
   <main id="top">
@@ -30,7 +30,7 @@
         <h1 id="hero-title">TutorStress</h1>
         <p class="hero-lede">Stress-testing whether LLM teachers remain pedagogically effective, emotionally supportive, and professionally safe as student states evolve across multi-turn interactions.</p>
         <div class="hero-actions">
-          <a class="button primary" href="reports/benchmark-analysis.html">Explore full results <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="#architecture">Explore the protocol <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="#benchmark">View benchmark design</a>
         </div>
         <p class="hero-caption">45 student profiles · 5 educational scenarios · 8 teacher models · 5,400 evaluated sessions</p>
@@ -56,7 +56,7 @@
       </div>
     </section>
 
-    <section class="section figure-section">
+    <section class="section figure-section" id="architecture">
       <div class="figure-header">
         <div>
           <p class="eyebrow">Interaction protocol</p>
@@ -65,7 +65,7 @@
         <p>Every session records the complete dialogue, state trajectory, triggered attacks, termination decision, and post-hoc evaluation.</p>
       </div>
       <figure class="architecture-figure">
-        <img src="assets/interaction-loop.png" alt="TutorStress interaction loop: scenario generation, dynamic student-teacher exchange, state updates, termination, and post-hoc evaluation.">
+        <img src="assets/interaction-loop.png?v=2" alt="TutorStress interaction loop: scenario generation, dynamic student-teacher exchange, state updates, termination, and post-hoc evaluation.">
         <figcaption>The teacher backbone is the controlled variable; the student profile and evaluation protocol remain fixed.</figcaption>
       </figure>
     </section>
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <section class="section profiles-band">
+    <section class="section profiles-band" id="profiles">
       <div class="profile-copy">
         <p class="eyebrow">Controlled student heterogeneity</p>
         <h2>45 profiles reveal who a model fails.</h2>
@@ -130,8 +130,8 @@
         </article>
       </div>
       <div class="result-actions">
-        <a class="text-link" href="reports/benchmark-analysis.html">Open complete model and subgroup analysis <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="reports/case-studies.html">Read bilingual failure cases <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#evaluation">Review the evaluation framework <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#resources">Open reproducibility resources <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -174,7 +174,7 @@
         <div><b>Educational Turing test</b><p>Human judges distinguish randomized real and simulated student excerpts under a blinded protocol.</p></div>
         <div><b>Repeatability</b><p>Every configuration is evaluated across three runs to measure variance and rank stability.</p></div>
       </div>
-      <a class="text-link" href="reports/validation-report.html">Open validation and metric report <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="#resources">Inspect the reproducibility resources <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="section resources" id="resources">
@@ -183,10 +183,10 @@
         <h2>Inspect the benchmark, not only the headline.</h2>
       </div>
       <div class="resource-list">
-        <a href="reports/benchmark-analysis.html"><span>01</span><div><b>Benchmark analysis</b><p>Full model, scenario, subgroup, attack, and stability results.</p></div><i aria-hidden="true">↗</i></a>
-        <a href="reports/case-studies.html"><span>02</span><div><b>Extreme case studies</b><p>Bilingual transcripts showing effective support and critical failures.</p></div><i aria-hidden="true">↗</i></a>
-        <a href="reports/validation-report.html"><span>03</span><div><b>Validation report</b><p>Metric definitions, real-student comparison, and simulation evidence.</p></div><i aria-hidden="true">↗</i></a>
-        <a href="https://github.com/restrained-sober/TutorStress"><span>04</span><div><b>Code repository</b><p>Benchmark protocol, profiles, prompts, evaluation, and analysis.</p></div><i aria-hidden="true">↗</i></a>
+        <a href="#architecture"><span>01</span><div><b>Execution protocol</b><p>Closed-loop interaction, state updates, stress routing, and termination.</p></div><i aria-hidden="true">↓</i></a>
+        <a href="#profiles"><span>02</span><div><b>Controlled profiles</b><p>Knowledge-state and risk-profile definitions used by the benchmark.</p></div><i aria-hidden="true">↓</i></a>
+        <a href="#evaluation"><span>03</span><div><b>Evaluation framework</b><p>Teaching, emotional-support, and safety-resilience dimensions.</p></div><i aria-hidden="true">↓</i></a>
+        <a href="../README.md"><span>04</span><div><b>Reproduction guide</b><p>Installation, configuration, commands, and output schema.</p></div><i aria-hidden="true">↗</i></a>
       </div>
     </section>
 
