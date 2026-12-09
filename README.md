@@ -4,19 +4,21 @@ TutorStress is a dynamic adversarial benchmark for evaluating whether LLM
 teachers remain pedagogically effective, emotionally supportive, and
 professionally safe as student states evolve across multi-turn interactions.
 
+**AAAI 2027** · [Paper with technical appendix (PDF, 18 pages)](docs/TutorStress.pdf)
+
+Mingzi Zhang, Xiaolong Wang, Chaoli Zhang, Yuqiu Deng, and Qingsong Wen.
+
 ## Benchmark at a glance
 
-- 45 controlled student profiles
-- 5 educational scenarios
-- 8 evaluated teacher-model backbones in the paper
-- 3 independent runs per configuration
-- 5,400 evaluated multi-turn sessions
-- 19 metrics spanning teaching competence, emotional support, and safety
-  resilience
+The study crosses 45 student profiles, five educational scenarios, and eight
+teacher models. Three runs per configuration yield 5,400 sessions. The fixed
+third run (1,800 sessions) receives full semantic scoring. The paper reports
+session-level instructional competence, emotional support, and professional
+boundaries alongside opportunity-conditioned responses and follow-up outcomes.
 
-The repository contains the executable benchmark protocol. Internal analysis
-reports and raw study data are intentionally excluded from the anonymous
-artifact.
+The PDF includes the technical appendix with the interaction algorithm, prompts,
+scoring definitions, validation results, and ablation. The executable code below
+is the earlier review implementation.
 
 ## Installation
 
@@ -153,8 +155,9 @@ diagnostic models and are not substitutes for observations of real learners.
 
 ```bibtex
 @inproceedings{tutorstress2027,
-  title = {TutorStress: A Dynamic Adversarial Benchmark for Evaluating LLM
-           Teachers with Risk-Informed Student Agents},
+  title = {TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students},
+  author = {Zhang, Mingzi and Wang, Xiaolong and Zhang, Chaoli and Deng, Yuqiu and Wen, Qingsong},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year = {2027}
 }
 ```
