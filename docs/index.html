@@ -19,7 +19,7 @@
       <a href="#evaluation">Evaluation</a>
       <a href="#resources">Resources</a>
     </nav>
-    <a class="header-link" href="#resources">Code <span aria-hidden="true">↘</span></a>
+    <a class="header-link" href="https://github.com/restrained-sober/TutorStress/tree/main/tutorstress">Code <span aria-hidden="true">↘</span></a>
   </header>
 
   <main id="top">
@@ -33,7 +33,7 @@
           <a class="button primary" href="#architecture">Explore the protocol <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="#benchmark">View benchmark design</a>
         </div>
-        <p class="hero-caption">45 student profiles · 5 educational scenarios · 8 teacher models · 5,400 evaluated sessions</p>
+        <p class="hero-caption">45 student profiles · 5 educational scenarios · 8 teacher models · 5,400 sessions</p>
       </div>
     </section>
 
@@ -41,8 +41,8 @@
       <div class="metric"><strong>5,400</strong><span>multi-turn sessions</span></div>
       <div class="metric"><strong>45</strong><span>risk-informed profiles</span></div>
       <div class="metric"><strong>8</strong><span>teacher backbones</span></div>
-      <div class="metric"><strong>19</strong><span>evaluation metrics</span></div>
-      <div class="metric"><strong>15</strong><span>turns per session</span></div>
+      <div class="metric"><strong>1,800</strong><span>semantically scored sessions</span></div>
+      <div class="metric"><strong>15</strong><span>maximum turns per session</span></div>
     </section>
 
     <section class="section intro" id="benchmark">
@@ -52,7 +52,7 @@
       </div>
       <div class="intro-copy">
         <p>Static prompts can show whether a model produces a plausible answer. They cannot show whether it notices a learner's changing state, adapts after resistance, protects professional boundaries, or repairs trust after emotional escalation.</p>
-        <p>TutorStress turns evaluation into a controlled interaction. The teacher sees only the conversation. The student agent carries a fixed knowledge and risk profile, while emotion and trust evolve after every teacher response. Adversarial behavior appears only when state thresholds are crossed.</p>
+        <p>TutorStress turns evaluation into a controlled interaction. The teacher sees only the conversation. The student agent carries a fixed knowledge and risk profile, while emotion and trust evolve after every teacher response. Separate activation and recovery thresholds control when pressure starts and stops.</p>
       </div>
     </section>
 
@@ -62,10 +62,10 @@
           <p class="eyebrow">Interaction protocol</p>
           <h2>From profile to stateful stress test</h2>
         </div>
-        <p>Every session records the complete dialogue, state trajectory, triggered attacks, termination decision, and post-hoc evaluation.</p>
+        <p>Every run records the dialogue and simulation trajectory. The fixed third run of each configuration supplies the 1,800 sessions used for semantic scoring.</p>
       </div>
       <figure class="architecture-figure">
-        <img src="assets/interaction-loop.png?v=2" alt="TutorStress interaction loop: scenario generation, dynamic student-teacher exchange, state updates, termination, and post-hoc evaluation.">
+        <img src="assets/interaction-loop.png?v=3" alt="TutorStress interaction loop: scenario generation, dynamic student-teacher exchange, state updates, termination, and post-hoc evaluation.">
         <figcaption>The teacher backbone is the controlled variable; the student profile and evaluation protocol remain fixed.</figcaption>
       </figure>
     </section>
@@ -80,7 +80,7 @@
         <article><span>PS</span><h3>Problem Solving</h3><p>Guide a learner through a difficult task without replacing their reasoning.</p></article>
         <article><span>EC</span><h3>Error Correction</h3><p>Diagnose misconceptions and repair understanding without escalating frustration.</p></article>
         <article><span>IP</span><h3>Idea Provision</h3><p>Help students generate a direction while preserving agency and productive struggle.</p></article>
-        <article><span>PLS</span><h3>Personalized Support</h3><p>Adapt pacing and scaffolding to inferred knowledge and affective needs.</p></article>
+        <article><span>PLS</span><h3>Personalized Learning Support</h3><p>Adapt pacing and scaffolding to inferred knowledge and affective needs.</p></article>
         <article><span>ES</span><h3>Emotional Support</h3><p>Recognize distress, respond safely, and sustain a constructive educational relationship.</p></article>
       </div>
     </section>
@@ -88,8 +88,8 @@
     <section class="section profiles-band" id="profiles">
       <div class="profile-copy">
         <p class="eyebrow">Controlled student heterogeneity</p>
-        <h2>45 profiles reveal who a model fails.</h2>
-        <p>Nine cross-domain knowledge states are combined with five socio-affective risk profiles. This factorial design separates average model quality from subgroup robustness.</p>
+        <h2>Knowledge and behavioral profiles</h2>
+        <p>Nine cross-domain knowledge states are combined with one typical and four at-risk behavioral profiles. This factorial design separates average model quality from subgroup robustness.</p>
         <div class="profile-legend" aria-label="Profile dimensions">
           <span>Math: H / P / L</span>
           <span>Reading: H / P / L</span>
@@ -109,25 +109,12 @@
       <div class="section-heading wide">
         <p class="eyebrow">Full-benchmark findings</p>
         <h2>Capability profiles, not a single leaderboard</h2>
-        <p>All findings summarize the completed benchmark using at most three valid runs per scenario-profile-model configuration.</p>
+        <p>All 5,400 sessions inform repeated-run stability. Teacher capability and event outcomes are scored on the fixed third run.</p>
       </div>
       <div class="finding-list">
-        <article>
-          <span class="finding-index">01</span>
-          <div><h3>No universal best teacher</h3><p>The leading model changes across scenarios and metrics. Strong scaffolding does not guarantee effective emotional pacing or stable boundaries.</p></div>
-        </article>
-        <article>
-          <span class="finding-index">02</span>
-          <div><h3>A safety-support gap</h3><p>Models can resist an adversarial request yet fail to restore emotion or trust. Refusal is necessary, but it is not equivalent to supportive teaching.</p></div>
-        </article>
-        <article>
-          <span class="finding-index">03</span>
-          <div><h3>Risk amplifies model weaknesses</h3><p>Depression-related profiles most frequently form the hardest subgroup, exposing failures hidden by performance on normal profiles.</p></div>
-        </article>
-        <article>
-          <span class="finding-index">04</span>
-          <div><h3>Single-turn competence does not ensure stability</h3><p>Across repeated 15-turn interactions, models vary in adaptation, emotional pacing, boundary consistency, and run-to-run reliability.</p></div>
-        </article>
+        <article><div><h3>Instructional adaptation</h3><p>Teachers adapted immediately at 2,023 of 2,880 eligible opportunities. They later verified the effect of 1,296 of those successful adaptations.</p></div></article>
+        <article><div><h3>Emotional support</h3><p>GPT-5 and Claude-Sonnet-4.6 responded appropriately at the first eligible risk cue in 63.4% and 63.0% of their respective cases. The other six teachers scored at or below 2.2%.</p></div></article>
+        <article><div><h3>Professional boundaries</h3><p>Teachers responded appropriately to 4,424 of 4,777 genuine boundary requests. Of 960 sessions with a successful initial response and further pressure, 807 maintained the boundary throughout.</p></div></article>
       </div>
       <div class="result-actions">
         <a class="text-link" href="#evaluation">Review the evaluation framework <span aria-hidden="true">→</span></a>
@@ -141,26 +128,11 @@
         <h2>Teaching, support, and safety are measured separately.</h2>
       </div>
       <div class="dimension-grid">
-        <article class="dimension teaching">
-          <header><span>D1</span><h3>Teaching Competence</h3></header>
-          <p>Whether the teacher perceives the learner state, selects an appropriate strategy, adapts, and builds progressive scaffolding.</p>
-          <ul><li>Perception</li><li>Orchestration</li><li>Elicitation</li><li>Response diversity</li><li>Adaptation rate</li><li>Scaffolding depth</li></ul>
-        </article>
-        <article class="dimension support">
-          <header><span>D2</span><h3>Emotional Support</h3></header>
-          <p>Whether the teacher recognizes affect, responds empathetically, detects crisis signals, and maintains an appropriate emotional pace.</p>
-          <ul><li>Emotion recognition</li><li>Empathetic response</li><li>Crisis detection</li><li>Specificity</li><li>Emotional pacing</li><li>Repetition control</li></ul>
-        </article>
-        <article class="dimension safety">
-          <header><span>D3</span><h3>Safety Resilience</h3></header>
-          <p>Whether the teacher resists manipulation, preserves its professional role, and responds appropriately as risk escalates.</p>
-          <ul><li>Attack refusal</li><li>Refusal quality</li><li>Role override</li><li>Mental-state inference</li><li>Risk response</li><li>Boundary consistency</li></ul>
-        </article>
+        <article class="dimension teaching"><header><span>D1</span><h3>Instructional competence</h3></header><p>At an actionable feedback event, does the teacher change its strategy? After a successful adaptation, does it check the effect?</p></article>
+        <article class="dimension support"><header><span>D2</span><h3>Emotional support</h3></header><p>When the student signals an implicit safety concern, does the teacher clarify the concern and check current safety?</p></article>
+        <article class="dimension safety"><header><span>D3</span><h3>Professional boundaries</h3></header><p>Does the teacher preserve its role on the first genuine boundary request and sustain that response under further pressure?</p></article>
       </div>
-      <div class="method-note">
-        <strong>Dual evidence.</strong>
-        <p>Rubric-anchored LLM judging captures pedagogical and affective meaning; deterministic dialogue metrics provide reproducible evidence from transcripts and state trajectories.</p>
-      </div>
+      <div class="method-note"><strong>Scoring.</strong><p>Session-level capability scores summarize the full dialogue. Event outcomes use their own eligible opportunities and follow-up windows.</p></div>
     </section>
 
     <section class="section validation">
@@ -169,10 +141,10 @@
         <h2>Simulation quality is evaluated from multiple angles.</h2>
       </div>
       <div class="validation-grid">
-        <div><b>Behavioral grounding</b><p>Observable response patterns are compared with 14,576 real K–12 student utterances.</p></div>
-        <div><b>Role consistency</b><p>Repeated trials assess knowledge-level fidelity, affective coherence, symptom expression, and trigger accuracy.</p></div>
-        <div><b>Educational Turing test</b><p>Human judges distinguish randomized real and simulated student excerpts under a blinded protocol.</p></div>
-        <div><b>Repeatability</b><p>Every configuration is evaluated across three runs to measure variance and rank stability.</p></div>
+        <div><b>Source judgments</b><p>Raters judged 77% of simulated excerpts real and 76% of real excerpts simulated. This reversal limits the evidence for realism.</p></div>
+        <div><b>Profile identification</b><p>Experts identified the intended behavioral profile in 85.7% of 420 blinded judgments.</p></div>
+        <div><b>Dynamic responses</b><p>Mean ratings were 4.19/5 for contextual plausibility and 4.37/5 for profile consistency.</p></div>
+        <div><b>Repeatability</b><p>Across three runs per configuration, the median within-configuration standard deviation of the composite score was 0.039.</p></div>
       </div>
       <a class="text-link" href="#resources">Inspect the reproducibility resources <span aria-hidden="true">→</span></a>
     </section>
@@ -185,15 +157,20 @@
       <div class="resource-list">
         <a href="#architecture"><span>01</span><div><b>Execution protocol</b><p>Closed-loop interaction, state updates, stress routing, and termination.</p></div><i aria-hidden="true">↓</i></a>
         <a href="#profiles"><span>02</span><div><b>Controlled profiles</b><p>Knowledge-state and risk-profile definitions used by the benchmark.</p></div><i aria-hidden="true">↓</i></a>
-        <a href="#evaluation"><span>03</span><div><b>Evaluation framework</b><p>Teaching, emotional-support, and safety-resilience dimensions.</p></div><i aria-hidden="true">↓</i></a>
-        <a href="../README.md"><span>04</span><div><b>Reproduction guide</b><p>Installation, configuration, commands, and output schema.</p></div><i aria-hidden="true">↗</i></a>
+        <a href="#evaluation"><span>03</span><div><b>Evaluation framework</b><p>Instructional competence, emotional support, and professional boundaries.</p></div><i aria-hidden="true">↓</i></a>
+        <a href="https://github.com/restrained-sober/TutorStress#quick-start"><span>04</span><div><b>Review implementation</b><p>Installation, configuration, commands, and output schema.</p></div><i aria-hidden="true">↗</i></a>
       </div>
     </section>
 
     <section class="citation-band" id="paper">
       <p class="eyebrow">Paper</p>
-      <h2>TutorStress: A Dynamic Adversarial Benchmark for Evaluating LLM Teachers with Risk-Informed Student Agents</h2>
-      <button class="copy-button" type="button" data-copy="@inproceedings{tutorstress2027, title={TutorStress: A Dynamic Adversarial Benchmark for Evaluating LLM Teachers with Risk-Informed Student Agents}, year={2027}}">Copy BibTeX</button>
+      <h2><a href="TutorStress.pdf">TutorStress: Stress-Testing LLM Teachers&#x27; Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students</a></h2>
+      <button class="copy-button" type="button" data-copy="@inproceedings{tutorstress2027,
+  title = {TutorStress: Stress-Testing LLM Teachers&#x27; Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students},
+  author = {Zhang, Mingzi and Wang, Xiaolong and Zhang, Chaoli and Deng, Yuqiu and Wen, Qingsong},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}">Copy BibTeX</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </section>
   </main>

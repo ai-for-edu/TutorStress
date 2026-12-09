@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-tutorstress = "dare_bench.cli:main"
+tutorstress = "tutorstress.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["dare_bench*"]
+include = ["tutorstress*"]

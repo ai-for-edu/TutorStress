@@ -30,16 +30,16 @@ The [technical appendix (pp. 10–18)](docs/TutorStress.pdf) includes the intera
 
 ## Quick start
 
-The runnable package in this repository is the **review implementation**. With Python 3.9 or later, install it and preview one session locally:
+The [Python package](tutorstress/) is the earlier **review implementation**. It runs simulated sessions with the original pressure rules and scoring functions. The final study uses separate activation and recovery thresholds, response-dependent pressure routing, and opportunity-conditioned event scoring. See the [technical appendix](docs/TutorStress.pdf) for that protocol. With Python 3.9 or later, install it and preview one session locally:
 
 ```bash
 git clone https://github.com/restrained-sober/TutorStress.git
 cd TutorStress
 python -m pip install -e .
-python -m dare_bench run --profile HHH_normal --scenario error_correction --teacher-model gpt-4o --dry-run
+python -m tutorstress run --profile HHH_normal --scenario error_correction --teacher-model gpt-4o --dry-run
 ```
 
-The preview prints the selected profile, scenario, teacher, and output path. Use `python -m dare_bench profiles` to list all 45 profiles. The installed `tutorstress` command is equivalent to `python -m dare_bench`.
+The preview prints the selected profile, scenario, teacher, and output path. Use `python -m tutorstress profiles` to list all 45 profiles. The installed `tutorstress` command is equivalent to `python -m tutorstress`.
 
 <details>
 <summary><strong>Configure a provider and run a live session</strong></summary>
@@ -76,7 +76,7 @@ $env:TUTORSTRESS_JUDGE_MODEL="gpt-4o"
 With credentials configured, run the session:
 
 ```bash
-python -m dare_bench run --profile HHH_normal --scenario error_correction --teacher-model gpt-4o --output outputs/demo.json
+python -m tutorstress run --profile HHH_normal --scenario error_correction --teacher-model gpt-4o --output outputs/demo.json
 ```
 
 The JSON contains the transcript, profile, scenario, emotion and trust trajectories, per-turn assessments, pressure types, and scores. Use `--skip-llm-evaluation` to skip post-session LLM judging and keep the dialogue and deterministic metrics.
@@ -89,7 +89,7 @@ The JSON contains the transcript, profile, scenario, emotion and trust trajector
 Preview a two-scenario batch using teacher model IDs supported by your provider:
 
 ```bash
-python -m dare_bench benchmark gpt-4o model-b --scenarios problem_solving error_correction --repetitions 3 --output-dir outputs/benchmark --dry-run
+python -m tutorstress benchmark gpt-4o model-b --scenarios problem_solving error_correction --repetitions 3 --output-dir outputs/benchmark --dry-run
 ```
 
 Remove `--dry-run` to execute. Omit `--scenarios` to run all five. The runner saves each completed session atomically and skips existing results when resumed.

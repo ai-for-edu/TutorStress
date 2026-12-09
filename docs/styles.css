@@ -61,7 +61,7 @@ nav a:hover, .header-link:hover { color: var(--blue); }
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-image: url("assets/interaction-loop.png?v=2");
+  background-image: url("assets/interaction-loop.png?v=3");
   background-size: cover;
   background-position: center;
   border-bottom: 4px solid var(--yellow);

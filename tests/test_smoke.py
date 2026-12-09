@@ -2,10 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from dare_bench.config import APIConfig, DemoConfig
-from dare_bench.data_models import Scenario
-from dare_bench.profiles import generate_all_profiles
-from dare_bench.runner import execute_session, write_result
+from tutorstress.config import APIConfig, DemoConfig
+from tutorstress.data_models import Scenario
+from tutorstress.profiles import generate_all_profiles
+from tutorstress.runner import execute_session, write_result
 
 
 class TeacherClient:
