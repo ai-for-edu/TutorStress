@@ -1,0 +1,6 @@
+﻿profile,correct,n,accuracy,ci95_low,ci95_high
+normal,84,84,1.0,0.9563,1.0
+anxiety,61,84,0.7262,0.6225,0.8101
+depression,84,84,1.0,0.9563,1.0
+bipolar,48,84,0.5714,0.4648,0.6718
+conduct_disorder,83,84,0.9881,0.9356,0.9979

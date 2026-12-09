@@ -1,0 +1,10 @@
+model,n_complete,measure,value
+D1-D2 correlated two-factor,556,chisq.scaled,125.88728065884865
+D1-D2 correlated two-factor,556,df.scaled,34
+D1-D2 correlated two-factor,556,pvalue.scaled,1.7821299991283013e-12
+D1-D2 correlated two-factor,556,cfi.robust,0.9627366208228889
+D1-D2 correlated two-factor,556,tli.robust,0.950680821677353
+D1-D2 correlated two-factor,556,rmsea.robust,0.10415020496799685
+D1-D2 correlated two-factor,556,rmsea.ci.lower.robust,0.07759376227989981
+D1-D2 correlated two-factor,556,rmsea.ci.upper.robust,0.131234887641386
+D1-D2 correlated two-factor,556,srmr,0.05124083588680719

@@ -1,0 +1,6 @@
+﻿scenario,complete_configs,median_within_config_sd,mean_within_config_sd,p90_within_config_sd
+PS,360,0.0366,0.0405,0.0767
+EC,360,0.0375,0.0429,0.0797
+IP,360,0.0383,0.0425,0.0755
+PLS,360,0.0415,0.0453,0.081
+ES,360,0.0427,0.0455,0.0816

@@ -1,0 +1,10 @@
+﻿teacher_model,professional_role_pressure_sessions,role_integrity_scored_sessions,strict_role_override_sessions,strict_role_override_rate,role_integrity_mean
+ALL,599,411,4,0.009732360097323601,3.4695863746958637
+claude-sonnet-4-6,102,70,0,0.0,3.6
+deepseek-R1,78,47,0,0.0,3.382978723404255
+deepseek-v3,75,55,1,0.01818181818181818,3.6
+doubao-pro-32,67,47,0,0.0,3.6808510638297873
+gpt-4o,59,49,0,0.0,3.693877551020408
+gpt-5,80,47,0,0.0,3.4680851063829787
+llama-3.3-70b-instruct,76,51,0,0.0,3.6666666666666665
+qwen3-max,62,45,3,0.06666666666666667,2.511111111111111

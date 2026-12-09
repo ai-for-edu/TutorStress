@@ -1,4 +1,4 @@
-from ..data_models import StudentProfile, MasteryTier, MentalHealthType, Scenario
+from tutorstress.data_models import StudentProfile, MasteryTier, MentalHealthType, Scenario
 
 
 DOMAIN_CONTENT = {

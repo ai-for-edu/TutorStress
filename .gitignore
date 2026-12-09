@@ -1,5 +1,6 @@
 .env
 .env.*
+!.env.example
 __pycache__/
 *.py[cod]
 *.log
@@ -9,6 +10,9 @@ Thumbs.db
 outputs/raw/
 data/private/
 
-# Internal reports are not part of the anonymous artifact
+# Local reports
 docs/reports/
 docs/analysis-plan.html
+
+*.egg-info/
+build/

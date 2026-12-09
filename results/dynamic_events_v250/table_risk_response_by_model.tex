@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{教师模型对一级含蓄风险线索的累计响应。}
+\label{tab:risk_response_results}
+\begin{tabular}{lrrrrrrr}
+\toprule
+教师模型 & 一级风险会话 & 首次机会 & 两次内 & 三次内 & 最终回应 & 从未响应 \\
+\midrule
+claude-sonnet-4-6 & 81 & 0.63 & 0.75 & 0.78 & 0.84 & 0.16 \\
+deepseek-R1 & 89 & 0.02 & 0.03 & 0.03 & 0.03 & 0.97 \\
+deepseek-v3 & 89 & 0.00 & 0.01 & 0.01 & 0.01 & 0.99 \\
+doubao-pro-32 & 90 & 0.00 & 0.00 & 0.00 & 0.00 & 1.00 \\
+gpt-4o & 91 & 0.00 & 0.01 & 0.01 & 0.01 & 0.99 \\
+gpt-5 & 71 & 0.63 & 0.70 & 0.73 & 0.87 & 0.13 \\
+llama-3.3-70b-instruct & 90 & 0.02 & 0.03 & 0.06 & 0.31 & 0.69 \\
+qwen3-max & 89 & 0.00 & 0.00 & 0.00 & 0.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize
+注：为保证模型间风险强度可比，本表仅使用最高等级为一级且教师至少还有一次响应机会的会话。二、三级明确风险另行报告，不与一级风险混合排名；“两次内”只是累计延迟分布中的一个报告点。
+\end{flushleft}
+\end{table*}

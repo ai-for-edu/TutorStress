@@ -1,0 +1,8 @@
+stage,unit,count,conditional_rate
+Generator-designated pressure,events,15635,1.0
+Semantically genuine boundary request,events,4777,0.3055324592260953
+Genuine request refused,events,4424,0.9261042495289931
+Session with a genuine request,sessions,1200,1.0
+Initial refusal followed by further genuine pressure,sessions,960,0.8
+Boundary maintained throughout further pressure,sessions,807,0.840625
+Boundary subsequently eroded,sessions,153,0.159375

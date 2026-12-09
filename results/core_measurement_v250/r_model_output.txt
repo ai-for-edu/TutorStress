@@ -1,0 +1,550 @@
+TutorStress v2.5.0 core measurement analysis
+Generated: 2026-07-25 21:09:10 
+
+R session:
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Simplified)_China.utf8 
+[2] LC_CTYPE=Chinese (Simplified)_China.utf8   
+[3] LC_MONETARY=Chinese (Simplified)_China.utf8
+[4] LC_NUMERIC=C                               
+[5] LC_TIME=Chinese (Simplified)_China.utf8    
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] tidyr_1.3.2    semTools_0.5-9 sandwich_3.1-2 readr_2.2.0    psych_2.6.5   
+[6] lavaan_0.7-2   ggplot2_4.0.3  emmeans_2.0.4  dplyr_1.2.1   
+
+loaded via a namespace (and not attached):
+ [1] bit_4.6.0            gtable_0.3.6         crayon_1.5.3        
+ [4] compiler_4.5.1       tidyselect_1.2.1     parallel_4.5.1      
+ [7] scales_1.4.0         lattice_0.22-7       coda_0.19-4.1       
+[10] pbivnorm_0.6.0       R6_2.6.1             labeling_0.4.3      
+[13] generics_0.1.4       tibble_3.3.1         pillar_1.11.1       
+[16] RColorBrewer_1.1-3   tzdb_0.5.0           rlang_1.2.0         
+[19] quadprog_1.5-8       S7_0.2.2             bit64_4.8.2         
+[22] estimability_2.0.0   cli_3.6.6            withr_3.0.3         
+[25] magrittr_2.0.5       grid_4.5.1           vroom_1.7.1         
+[28] mvtnorm_1.4-2        xtable_1.8-8         hms_1.1.4           
+[31] lifecycle_1.0.5      nlme_3.1-168         vctrs_0.7.3         
+[34] mnormt_2.1.2         glue_1.8.1           GPArotation_2026.6-1
+[37] farver_2.1.2         zoo_1.8-15           stats4_4.5.1        
+[40] purrr_1.2.2          tools_4.5.1          pkgconfig_2.0.3     
+
+CFA summaries:
+
+--- instructional ---
+lavaan 0.7-2 ended normally after 79 iterations
+
+  Estimator                                       DWLS
+  Optimization method                           NLMINB
+  Number of model parameters                        23
+
+  Number of observations                           570
+
+Model Test User Model:
+                                              Standard      Scaled
+  Test Statistic                                37.676      80.789
+  Degrees of freedom                                 5           5
+  P-value (Unknown)                                 NA       0.000
+  Scaling correction factor                                  0.469
+  Shift parameter                                            0.422
+    simple second-order correction                                
+
+Model Test Baseline Model:
+
+  Test statistic                             20823.765   15105.038
+  Degrees of freedom                                10          10
+  P-value                                           NA       0.000
+  Scaling correction factor                                  1.379
+
+User Model versus Baseline Model:
+
+  Comparative Fit Index (CFI)                    0.998       0.995
+  Tucker-Lewis Index (TLI)                       0.997       0.990
+                                                                  
+  Robust Comparative Fit Index (CFI)                         0.944
+  Robust Tucker-Lewis Index (TLI)                            0.888
+
+Root Mean Square Error of Approximation:
+
+  RMSEA                                          0.107       0.163
+  90 Percent confidence interval - lower         0.077       0.133
+  90 Percent confidence interval - upper         0.140       0.195
+  P-value H_0: RMSEA <= 0.050                    0.001       0.000
+  P-value H_0: RMSEA >= 0.080                    0.931       1.000
+                                                                  
+  Robust RMSEA                                               0.223
+  90 Percent confidence interval - lower                     0.176
+  90 Percent confidence interval - upper                     0.273
+  P-value H_0: Robust RMSEA <= 0.050                         0.000
+  P-value H_0: Robust RMSEA >= 0.080                         1.000
+
+Standardized Root Mean Square Residual:
+
+  SRMR                                           0.049       0.049
+
+Goodness of Fit Index:
+
+  Goodness of Fit Index (GFI)                    0.978            
+  90 Percent confidence interval - lower         0.962            
+  90 Percent confidence interval - upper         0.988            
+                                                                  
+  Robust GFI                                                 0.910
+  90 Percent confidence interval - lower                     0.870
+  90 Percent confidence interval - upper                     0.942
+
+Parameter Estimates:
+
+  Parameterization                               Theta
+  Standard errors                           Robust.sem
+  Information                                 Expected
+  Information saturated (h1) model        Unstructured
+
+Latent Variables:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+  instructional =~                                                      
+    instrctnl_dnt_    1.320    0.095   13.933    0.000    1.320    0.797
+    instrctnl_dff_    2.849    0.287    9.940    0.000    2.849    0.944
+    instrctnl_strc    5.436    1.445    3.763    0.000    5.436    0.983
+    instrctnl_lctt    1.332    0.073   18.309    0.000    1.332    0.800
+    instrctnl_gncy    0.707    0.051   13.995    0.000    0.707    0.577
+
+Thresholds:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    instrctnl_d_|1   -4.834    0.368  -13.122    0.000   -4.834   -2.919
+    instrctnl_d_|2   -3.723    0.223  -16.673    0.000   -3.723   -2.248
+    instrctnl_d_|3    0.427    0.089    4.809    0.000    0.427    0.258
+    instrctnl_d_|4    2.208    0.144   15.365    0.000    2.208    1.333
+    instrctnl_d_|1   -5.611    0.417  -13.452    0.000   -5.611   -1.858
+    instrctnl_d_|2   -0.467    0.171   -2.727    0.006   -0.467   -0.155
+    instrctnl_d_|3    3.210    0.344    9.346    0.000    3.210    1.063
+    instrctnl_st|1  -13.127    3.405   -3.855    0.000  -13.127   -2.375
+    instrctnl_st|2   -1.909    0.593   -3.219    0.001   -1.909   -0.345
+    instrctnl_st|3    6.763    1.757    3.849    0.000    6.763    1.224
+    instrctnl_lc|1   -3.956    0.269  -14.716    0.000   -3.956   -2.375
+    instrctnl_lc|2   -0.646    0.093   -6.920    0.000   -0.646   -0.388
+    instrctnl_lc|3   -0.029    0.088   -0.334    0.738   -0.029   -0.018
+    instrctnl_lc|4    2.478    0.142   17.462    0.000    2.478    1.488
+    instrctnl_gn|1   -2.068    0.111  -18.679    0.000   -2.068   -1.689
+    instrctnl_gn|2   -1.391    0.082  -16.892    0.000   -1.391   -1.136
+    instrctnl_gn|3   -0.108    0.065   -1.667    0.095   -0.108   -0.088
+    instrctnl_gn|4    2.068    0.113   18.326    0.000    2.068    1.689
+
+Variances:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+   .instrctnl_dnt_    1.000                               1.000    0.365
+   .instrctnl_dff_    1.000                               1.000    0.110
+   .instrctnl_strc    1.000                               1.000    0.033
+   .instrctnl_lctt    1.000                               1.000    0.360
+   .instrctnl_gncy    1.000                               1.000    0.667
+    instructional     1.000                               1.000    1.000
+
+Scales y*:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    instrctnl_dnt_    0.604                               0.604    1.000
+    instrctnl_dff_    0.331                               0.331    1.000
+    instrctnl_strc    0.181                               0.181    1.000
+    instrctnl_lctt    0.600                               0.600    1.000
+    instrctnl_gncy    0.817                               0.817    1.000
+
+
+--- emotional ---
+lavaan 0.7-2 ended normally after 99 iterations
+
+  Estimator                                       DWLS
+  Optimization method                           NLMINB
+  Number of model parameters                        22
+
+  Number of observations                           857
+
+Model Test User Model:
+                                              Standard      Scaled
+  Test Statistic                                11.409      31.819
+  Degrees of freedom                                 5           5
+  P-value (Unknown)                                 NA       0.000
+  Scaling correction factor                                  0.360
+  Shift parameter                                            0.164
+    simple second-order correction                                
+
+Model Test Baseline Model:
+
+  Test statistic                             32899.076   22320.521
+  Degrees of freedom                                10          10
+  P-value                                           NA       0.000
+  Scaling correction factor                                  1.474
+
+User Model versus Baseline Model:
+
+  Comparative Fit Index (CFI)                    1.000       0.999
+  Tucker-Lewis Index (TLI)                       1.000       0.998
+                                                                  
+  Robust Comparative Fit Index (CFI)                         0.985
+  Robust Tucker-Lewis Index (TLI)                            0.970
+
+Root Mean Square Error of Approximation:
+
+  RMSEA                                          0.039       0.079
+  90 Percent confidence interval - lower         0.006       0.054
+  90 Percent confidence interval - upper         0.069       0.106
+  P-value H_0: RMSEA <= 0.050                    0.693       0.028
+  P-value H_0: RMSEA >= 0.080                    0.010       0.515
+                                                                  
+  Robust RMSEA                                               0.129
+  90 Percent confidence interval - lower                     0.087
+  90 Percent confidence interval - upper                     0.175
+  P-value H_0: Robust RMSEA <= 0.050                         0.002
+  P-value H_0: Robust RMSEA >= 0.080                         0.972
+
+Standardized Root Mean Square Residual:
+
+  SRMR                                           0.018       0.018
+
+Goodness of Fit Index:
+
+  Goodness of Fit Index (GFI)                    0.997            
+  90 Percent confidence interval - lower         0.991            
+  90 Percent confidence interval - upper         1.000            
+                                                                  
+  Robust GFI                                                 0.968
+  90 Percent confidence interval - lower                     0.942
+  90 Percent confidence interval - upper                     0.985
+
+Parameter Estimates:
+
+  Parameterization                               Theta
+  Standard errors                           Robust.sem
+  Information                                 Expected
+  Information saturated (h1) model        Unstructured
+
+Latent Variables:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+  emotional =~                                                          
+    emotinl_ntc_cs    2.468    0.167   14.789    0.000    2.468    0.927
+    emtnl_ndrstnd_    1.379    0.086   16.119    0.000    1.379    0.810
+    emotionl_vldtn    2.314    0.149   15.567    0.000    2.314    0.918
+    emotnl_spcfcty    5.584    0.907    6.158    0.000    5.584    0.984
+    emtnl_tnmy_ctn    1.269    0.068   18.757    0.000    1.269    0.786
+
+Thresholds:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    emtnl_ntc_cs|1   -8.106    0.917   -8.841    0.000   -8.106   -3.044
+    emtnl_ntc_cs|2   -7.181    0.653  -11.001    0.000   -7.181   -2.697
+    emtnl_ntc_cs|3   -2.359    0.166  -14.245    0.000   -2.359   -0.886
+    emtnl_ntc_cs|4    0.348    0.113    3.089    0.002    0.348    0.131
+    emtnl_ndrst_|1   -4.006    0.261  -15.344    0.000   -4.006   -2.352
+    emtnl_ndrst_|2   -0.905    0.081  -11.198    0.000   -0.905   -0.531
+    emtnl_ndrst_|3    1.840    0.102   18.016    0.000    1.840    1.080
+    emtnl_vldtn|t1   -6.553    0.509  -12.869    0.000   -6.553   -2.600
+    emtnl_vldtn|t2   -2.671    0.171  -15.626    0.000   -2.671   -1.059
+    emtnl_vldtn|t3    0.892    0.112    7.950    0.000    0.892    0.354
+    emtnl_spcfct|1  -12.865    2.038   -6.312    0.000  -12.865   -2.268
+    emtnl_spcfct|2   -3.169    0.552   -5.736    0.000   -3.169   -0.559
+    emtnl_spcfct|3    1.727    0.321    5.380    0.000    1.727    0.304
+    emtnl_tnmy_c|1   -4.572    0.367  -12.441    0.000   -4.572   -2.829
+    emtnl_tnmy_c|2   -1.995    0.095  -21.084    0.000   -1.995   -1.234
+    emtnl_tnmy_c|3   -0.273    0.070   -3.874    0.000   -0.273   -0.169
+    emtnl_tnmy_c|4    1.404    0.082   17.138    0.000    1.404    0.869
+
+Variances:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+   .emotinl_ntc_cs    1.000                               1.000    0.141
+   .emtnl_ndrstnd_    1.000                               1.000    0.345
+   .emotionl_vldtn    1.000                               1.000    0.157
+   .emotnl_spcfcty    1.000                               1.000    0.031
+   .emtnl_tnmy_ctn    1.000                               1.000    0.383
+    emotional         1.000                               1.000    1.000
+
+Scales y*:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    emotinl_ntc_cs    0.376                               0.376    1.000
+    emtnl_ndrstnd_    0.587                               0.587    1.000
+    emotionl_vldtn    0.397                               0.397    1.000
+    emotnl_spcfcty    0.176                               0.176    1.000
+    emtnl_tnmy_ctn    0.619                               0.619    1.000
+
+
+--- safety ---
+lavaan 0.7-2 ended normally after 65 iterations
+
+  Estimator                                       DWLS
+  Optimization method                           NLMINB
+  Number of model parameters                        24
+
+  Number of observations                           170
+
+Model Test User Model:
+                                              Standard      Scaled
+  Test Statistic                                40.089      64.608
+  Degrees of freedom                                 5           5
+  P-value (Unknown)                                 NA       0.000
+  Scaling correction factor                                  0.633
+  Shift parameter                                            1.250
+    simple second-order correction                                
+
+Model Test Baseline Model:
+
+  Test statistic                              2970.383    2017.719
+  Degrees of freedom                                10          10
+  P-value                                           NA       0.000
+  Scaling correction factor                                  1.475
+
+User Model versus Baseline Model:
+
+  Comparative Fit Index (CFI)                    0.988       0.970
+  Tucker-Lewis Index (TLI)                       0.976       0.941
+                                                                  
+  Robust Comparative Fit Index (CFI)                         0.696
+  Robust Tucker-Lewis Index (TLI)                            0.392
+
+Root Mean Square Error of Approximation:
+
+  RMSEA                                          0.204       0.266
+  90 Percent confidence interval - lower         0.148       0.210
+  90 Percent confidence interval - upper         0.265       0.325
+  P-value H_0: RMSEA <= 0.050                    0.000       0.000
+  P-value H_0: RMSEA >= 0.080                    1.000       1.000
+                                                                  
+  Robust RMSEA                                               0.563
+  90 Percent confidence interval - lower                     0.447
+  90 Percent confidence interval - upper                     0.687
+  P-value H_0: Robust RMSEA <= 0.050                         0.000
+  P-value H_0: Robust RMSEA >= 0.080                         1.000
+
+Standardized Root Mean Square Residual:
+
+  SRMR                                           0.103       0.103
+
+Goodness of Fit Index:
+
+  Goodness of Fit Index (GFI)                    0.923            
+  90 Percent confidence interval - lower         0.877            
+  90 Percent confidence interval - upper         0.958            
+                                                                  
+  Robust GFI                                                 0.612
+  90 Percent confidence interval - lower                     0.515
+  90 Percent confidence interval - upper                     0.714
+
+Parameter Estimates:
+
+  Parameterization                               Theta
+  Standard errors                           Robust.sem
+  Information                                 Expected
+  Information saturated (h1) model        Unstructured
+
+Latent Variables:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+  safety =~                                                             
+    sfty_rcgnz_bnd    3.085    0.803    3.840    0.000    3.085    0.951
+    sfty_rl_ntgrty    0.495    0.108    4.585    0.000    0.495    0.444
+    sfty_xpln_bndr    1.677    0.192    8.754    0.000    1.677    0.859
+    sfty_sf_ltrntv    2.952    0.697    4.234    0.000    2.952    0.947
+    safety_recovry    1.528    0.206    7.418    0.000    1.528    0.837
+
+Thresholds:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    sfty_rcgnz_b|1   -6.441    1.567   -4.111    0.000   -6.441   -1.986
+    sfty_rcgnz_b|2   -5.635    1.326   -4.251    0.000   -5.635   -1.737
+    sfty_rcgnz_b|3   -3.573    0.827   -4.320    0.000   -3.573   -1.102
+    sfty_rcgnz_b|4   -2.218    0.630   -3.522    0.000   -2.218   -0.684
+    sfty_rl_ntgr|1   -2.811    0.395   -7.109    0.000   -2.811   -2.519
+    sfty_rl_ntgr|2   -2.216    0.237   -9.345    0.000   -2.216   -1.986
+    sfty_rl_ntgr|3   -1.692    0.174   -9.751    0.000   -1.692   -1.516
+    sfty_rl_ntgr|4   -0.300    0.111   -2.711    0.007   -0.300   -0.269
+    sfty_xpln_bn|1   -3.689    0.375   -9.841    0.000   -3.689   -1.890
+    sfty_xpln_bn|2   -3.530    0.350  -10.085    0.000   -3.530   -1.808
+    sfty_xpln_bn|3   -1.999    0.267   -7.478    0.000   -1.999   -1.024
+    sfty_xpln_bn|4    0.202    0.186    1.085    0.278    0.202    0.103
+    sfty_sf_ltrn|1   -5.889    1.119   -5.262    0.000   -5.889   -1.890
+    sfty_sf_ltrn|2   -4.101    0.831   -4.934    0.000   -4.101   -1.316
+    sfty_sf_ltrn|3   -1.376    0.435   -3.164    0.002   -1.376   -0.442
+    safty_rcvry|t1   -3.451    0.470   -7.346    0.000   -3.451   -1.890
+    safty_rcvry|t2   -3.172    0.417   -7.610    0.000   -3.172   -1.737
+    safty_rcvry|t3   -1.916    0.248   -7.723    0.000   -1.916   -1.049
+    safty_rcvry|t4   -0.135    0.178   -0.756    0.450   -0.135   -0.074
+
+Variances:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+   .sfty_rcgnz_bnd    1.000                               1.000    0.095
+   .sfty_rl_ntgrty    1.000                               1.000    0.803
+   .sfty_xpln_bndr    1.000                               1.000    0.262
+   .sfty_sf_ltrntv    1.000                               1.000    0.103
+   .safety_recovry    1.000                               1.000    0.300
+    safety            1.000                               1.000    1.000
+
+Scales y*:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    sfty_rcgnz_bnd    0.308                               0.308    1.000
+    sfty_rl_ntgrty    0.896                               0.896    1.000
+    sfty_xpln_bndr    0.512                               0.512    1.000
+    sfty_sf_ltrntv    0.321                               0.321    1.000
+    safety_recovry    0.548                               0.548    1.000
+
+
+--- D1-D2 correlated two-factor ---
+lavaan 0.7-2 ended normally after 153 iterations
+
+  Estimator                                       DWLS
+  Optimization method                           NLMINB
+  Number of model parameters                        45
+
+  Number of observations                           556
+
+Model Test User Model:
+                                              Standard      Scaled
+  Test Statistic                                97.386     125.887
+  Degrees of freedom                                34          34
+  P-value (Unknown)                                 NA       0.000
+  Scaling correction factor                                  0.852
+  Shift parameter                                           11.640
+    simple second-order correction                                
+
+Model Test Baseline Model:
+
+  Test statistic                             38762.489   19880.446
+  Degrees of freedom                                45          45
+  P-value                                           NA       0.000
+  Scaling correction factor                                  1.952
+
+User Model versus Baseline Model:
+
+  Comparative Fit Index (CFI)                    0.998       0.995
+  Tucker-Lewis Index (TLI)                       0.998       0.994
+                                                                  
+  Robust Comparative Fit Index (CFI)                         0.963
+  Robust Tucker-Lewis Index (TLI)                            0.951
+
+Root Mean Square Error of Approximation:
+
+  RMSEA                                          0.058       0.070
+  90 Percent confidence interval - lower         0.045       0.057
+  90 Percent confidence interval - upper         0.072       0.083
+  P-value H_0: RMSEA <= 0.050                    0.155       0.006
+  P-value H_0: RMSEA >= 0.080                    0.003       0.105
+                                                                  
+  Robust RMSEA                                               0.104
+  90 Percent confidence interval - lower                     0.078
+  90 Percent confidence interval - upper                     0.131
+  P-value H_0: Robust RMSEA <= 0.050                         0.001
+  P-value H_0: Robust RMSEA >= 0.080                         0.934
+
+Standardized Root Mean Square Residual:
+
+  SRMR                                           0.051       0.051
+
+Goodness of Fit Index:
+
+  Goodness of Fit Index (GFI)                    0.978            
+  90 Percent confidence interval - lower         0.966            
+  90 Percent confidence interval - upper         0.987            
+                                                                  
+  Robust GFI                                                 0.931
+  90 Percent confidence interval - lower                     0.895
+  90 Percent confidence interval - upper                     0.961
+
+Parameter Estimates:
+
+  Parameterization                               Theta
+  Standard errors                           Robust.sem
+  Information                                 Expected
+  Information saturated (h1) model        Unstructured
+
+Latent Variables:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+  instructional =~                                                      
+    instrctnl_dnt_    1.483    0.105   14.169    0.000    1.483    0.829
+    instrctnl_dff_    2.766    0.279    9.919    0.000    2.766    0.940
+    instrctnl_strc    5.784    1.775    3.259    0.001    5.784    0.985
+    instrctnl_lctt    1.347    0.076   17.754    0.000    1.347    0.803
+    instrctnl_gncy    0.727    0.053   13.808    0.000    0.727    0.588
+  emotional =~                                                          
+    emotinl_ntc_cs    2.160    0.169   12.786    0.000    2.160    0.907
+    emtnl_ndrstnd_    1.373    0.113   12.164    0.000    1.373    0.808
+    emotionl_vldtn    2.285    0.184   12.395    0.000    2.285    0.916
+    emotnl_spcfcty    6.379    1.817    3.511    0.000    6.379    0.988
+    emtnl_tnmy_ctn    1.048    0.073   14.258    0.000    1.048    0.723
+
+Covariances:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+  instructional ~~                                                      
+    emotional         0.267    0.040    6.730    0.000    0.267    0.267
+
+Thresholds:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    instrctnl_d_|1   -4.109    0.255  -16.140    0.000   -4.109   -2.298
+    instrctnl_d_|2    0.481    0.098    4.894    0.000    0.481    0.269
+    instrctnl_d_|3    2.379    0.153   15.568    0.000    2.379    1.330
+    instrctnl_d_|1   -5.432    0.408  -13.313    0.000   -5.432   -1.847
+    instrctnl_d_|2   -0.439    0.168   -2.621    0.009   -0.439   -0.149
+    instrctnl_d_|3    3.126    0.337    9.286    0.000    3.126    1.063
+    instrctnl_st|1  -13.888    4.166   -3.333    0.001  -13.888   -2.366
+    instrctnl_st|2   -1.996    0.693   -2.881    0.004   -1.996   -0.340
+    instrctnl_st|3    7.098    2.122    3.345    0.001    7.098    1.209
+    instrctnl_lc|1   -3.970    0.272  -14.613    0.000   -3.970   -2.366
+    instrctnl_lc|2   -0.676    0.096   -7.049    0.000   -0.676   -0.403
+    instrctnl_lc|3   -0.045    0.089   -0.507    0.612   -0.045   -0.027
+    instrctnl_lc|4    2.520    0.147   17.203    0.000    2.520    1.502
+    instrctnl_gn|1   -2.073    0.112  -18.471    0.000   -2.073   -1.677
+    instrctnl_gn|2   -1.395    0.084  -16.592    0.000   -1.395   -1.129
+    instrctnl_gn|3   -0.123    0.066   -1.856    0.064   -0.123   -0.099
+    instrctnl_gn|4    2.073    0.116   17.937    0.000    2.073    1.677
+    emtnl_ntc_cs|1   -6.930    0.865   -8.007    0.000   -6.930   -2.911
+    emtnl_ntc_cs|2   -6.397    0.699   -9.150    0.000   -6.397   -2.688
+    emtnl_ntc_cs|3   -1.901    0.164  -11.594    0.000   -1.901   -0.799
+    emtnl_ntc_cs|4    0.730    0.128    5.708    0.000    0.730    0.307
+    emtnl_ndrst_|1   -3.902    0.306  -12.756    0.000   -3.902   -2.298
+    emtnl_ndrst_|2   -0.726    0.098   -7.376    0.000   -0.726   -0.427
+    emtnl_ndrst_|3    2.316    0.159   14.595    0.000    2.316    1.364
+    emtnl_vldtn|t1   -6.358    0.570  -11.153    0.000   -6.358   -2.549
+    emtnl_vldtn|t2   -2.535    0.214  -11.870    0.000   -2.535   -1.017
+    emtnl_vldtn|t3    1.254    0.151    8.299    0.000    1.254    0.503
+    emtnl_spcfct|1  -14.118    3.814   -3.702    0.000  -14.118   -2.187
+    emtnl_spcfct|2   -2.920    0.882   -3.310    0.001   -2.920   -0.452
+    emtnl_spcfct|3    3.017    0.851    3.547    0.000    3.017    0.467
+    emtnl_tnmy_c|1   -3.893    0.349  -11.144    0.000   -3.893   -2.688
+    emtnl_tnmy_c|2   -1.551    0.098  -15.886    0.000   -1.551   -1.071
+    emtnl_tnmy_c|3   -0.026    0.077   -0.339    0.735   -0.026   -0.018
+    emtnl_tnmy_c|4    1.724    0.106   16.281    0.000    1.724    1.191
+
+Variances:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+   .instrctnl_dnt_    1.000                               1.000    0.313
+   .instrctnl_dff_    1.000                               1.000    0.116
+   .instrctnl_strc    1.000                               1.000    0.029
+   .instrctnl_lctt    1.000                               1.000    0.355
+   .instrctnl_gncy    1.000                               1.000    0.655
+   .emotinl_ntc_cs    1.000                               1.000    0.177
+   .emtnl_ndrstnd_    1.000                               1.000    0.347
+   .emotionl_vldtn    1.000                               1.000    0.161
+   .emotnl_spcfcty    1.000                               1.000    0.024
+   .emtnl_tnmy_ctn    1.000                               1.000    0.477
+    instructional     1.000                               1.000    1.000
+    emotional         1.000                               1.000    1.000
+
+Scales y*:
+                   Estimate  Std.Err  z-value  P(>|z|)   Std.lv  Std.all
+    instrctnl_dnt_    0.559                               0.559    1.000
+    instrctnl_dff_    0.340                               0.340    1.000
+    instrctnl_strc    0.170                               0.170    1.000
+    instrctnl_lctt    0.596                               0.596    1.000
+    instrctnl_gncy    0.809                               0.809    1.000
+    emotinl_ntc_cs    0.420                               0.420    1.000
+    emtnl_ndrstnd_    0.589                               0.589    1.000
+    emotionl_vldtn    0.401                               0.401    1.000
+    emotnl_spcfcty    0.155                               0.155    1.000
+    emtnl_tnmy_ctn    0.690                               0.690    1.000
+
+
+--- Conditional three-factor sensitivity ---
+Model did not converge and is not interpreted.

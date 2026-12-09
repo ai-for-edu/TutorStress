@@ -1,0 +1,2 @@
+model,n_complete,converged,measure,value
+Conditional D1-D2-D3 correlated three-factor,121,FALSE,failure_reason,Optimizer did not converge.

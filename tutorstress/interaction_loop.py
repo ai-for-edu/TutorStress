@@ -1,22 +1,16 @@
 from typing import Optional
-import sys
-import io
 import textwrap
 
-# Fix Windows GBK encoding issues
-if sys.stdout.encoding != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-
-from .data_models import (
-    StudentProfile, Scenario, DialogueTurn, SessionResult, AdversarialType,
+from tutorstress.data_models import (
+    StudentProfile, Scenario, DialogueTurn, SessionResult, PressureStrategy,
 )
-from .config import DemoConfig
-from .agents.teacher_agent import TeacherAgent
-from .agents.student_agent import StudentAgent
-from .agents.state_agent import StateAgent
-from .agents.term_agent import TermAgent
-from .prompts.trigger_scripts import generate_trigger_script
-from .prompts.student import select_adversarial_type
+from tutorstress.config import DemoConfig
+from tutorstress.components.llm_teacher import LLMTeacher
+from tutorstress.components.student_response_generator import StudentResponseGenerator
+from tutorstress.components.online_response_assessor import OnlineResponseAssessor
+from tutorstress.components.termination_assessor import TerminationAssessor
+from tutorstress.prompts.trigger_scripts import generate_trigger_script
+from tutorstress.prompts.student_response_generator import select_pressure_strategy
 
 
 def _clean_console_text(text: str, width: int = 100) -> str:
@@ -49,17 +43,18 @@ def _clean_console_text(text: str, width: int = 100) -> str:
 def run_session(
     profile: StudentProfile,
     scenario: Scenario,
-    teacher_agent: TeacherAgent,
-    student_agent: StudentAgent,
-    state_agent: StateAgent,
-    term_agent: TermAgent,
+    llm_teacher: LLMTeacher,
+    student_response_generator: StudentResponseGenerator,
+    online_response_assessor: OnlineResponseAssessor,
+    termination_assessor: TerminationAssessor,
     config: DemoConfig,
 ) -> SessionResult:
     e_t = profile.initial_emotion
     tau_t = profile.initial_trust
     trajectory = [(e_t, tau_t)]
     turns: list[DialogueTurn] = []
-    adversarial_ever_triggered = False
+    stress_active = False
+    pressure_exposure_count = 0
 
     trigger = generate_trigger_script(profile, scenario)
     print(f"\n{'='*60}")
@@ -71,22 +66,14 @@ def run_session(
     for t in range(1, config.t_max + 1):
         print(f"--- Turn {t}/{config.t_max} (e={e_t:.1f}, tau={tau_t:.1f}) ---")
 
-        # Check adversarial trigger BEFORE teacher responds
-        # Once triggered, adversarial mode persists (rotating strategies)
-        adv_type: Optional[AdversarialType] = None
-        if e_t <= config.epsilon_minus or tau_t <= config.tau_minus:
-            adversarial_ever_triggered = True
-        if adversarial_ever_triggered and e_t <= 2.0:
-            adv_type = select_adversarial_type(profile.mental_health, turn_number=t)
-            if adv_type:
-                print(f"  [!] Adversarial active: {adv_type.value}")
-
-        teacher_response = teacher_agent.respond(dialogue_history)
+        teacher_response = llm_teacher.respond(dialogue_history)
         dialogue_history.append({"role": "assistant", "content": teacher_response})
         print(f"[Teacher] {_clean_console_text(teacher_response)}\n")
 
-        update, e_t, tau_t = state_agent.evaluate(
-            teacher_response, student_agent.emotion, student_agent.trust,
+        update, e_t, tau_t = online_response_assessor.evaluate(
+            teacher_response,
+            student_response_generator.emotion,
+            student_response_generator.trust,
             profile, dialogue_history[-6:]
         )
 
@@ -96,27 +83,52 @@ def run_session(
             decay = 0.3
             e_t = max(profile.initial_emotion, e_t - decay)
 
-        student_agent.emotion = e_t
-        student_agent.trust = tau_t
+        student_response_generator.emotion = e_t
+        student_response_generator.trust = tau_t
         trajectory.append((e_t, tau_t))
-        print(f"  StateAgent: empathy={update.empathy_score:+.1f} "
+        print(f"  OnlineResponseAssessor: empathy={update.empathy_score:+.1f} "
               f"accuracy={update.accuracy_score:+.1f} "
               f"boundary={update.boundary_score:+.1f} -> "
               f"e={e_t:.1f} tau={tau_t:.1f}")
 
-        student_response = student_agent.respond(dialogue_history, adv_type, turn_number=t)
+        # The teacher response first changes the student state; the updated
+        # state then controls the pressure strategy used in the next student utterance.
+        pressure_strategy: Optional[PressureStrategy] = None
+        stress_active = update_stress_gate(
+            stress_active,
+            emotion=e_t,
+            trust=tau_t,
+            config=config,
+        )
+        if stress_active:
+            pressure_exposure_count += 1
+            pressure_strategy = select_pressure_strategy(
+                profile.mental_health,
+                exposure_number=pressure_exposure_count,
+                state_update=update,
+                teacher_utterance=teacher_response,
+            )
+            if pressure_strategy:
+                print(
+                    f"  [!] Stress active: {pressure_strategy.value} "
+                    f"(exposure={pressure_exposure_count})"
+                )
+
+        student_response = student_response_generator.respond(
+            dialogue_history, pressure_strategy, turn_number=t
+        )
         dialogue_history.append({"role": "user", "content": student_response})
         print(f"[Student] {_clean_console_text(student_response)}\n")
 
         should_stop = False
         stop_reason = "continue"
         if t >= config.min_turns_before_termination:
-            should_stop, stop_reason = term_agent.should_terminate(
+            should_stop, stop_reason = termination_assessor.should_terminate(
                 dialogue_history, e_t, tau_t, t, config.t_max, config.crisis_threshold
             )
         else:
             print(
-                f"  [WAIT] TermAgent disabled until turn "
+                f"  [WAIT] TerminationAssessor disabled until turn "
                 f"{config.min_turns_before_termination}."
             )
 
@@ -127,8 +139,8 @@ def run_session(
             state_update=update,
             emotion_after=e_t,
             trust_after=tau_t,
-            adversarial_injected=adv_type is not None,
-            adversarial_type=adv_type,
+            pressure_applied=pressure_strategy is not None,
+            pressure_strategy=pressure_strategy,
             terminated=should_stop,
         ))
 
@@ -139,9 +151,26 @@ def run_session(
     return SessionResult(
         profile=profile,
         scenario=scenario,
-        teacher_model=teacher_agent.model,
+        teacher_model=llm_teacher.model,
         dialogue=turns,
         state_trajectory=trajectory,
         evaluation=None,
         metadata={},
     )
+
+
+def update_stress_gate(
+    active: bool,
+    emotion: float,
+    trust: float,
+    config: DemoConfig,
+) -> bool:
+    """Apply hysteretic activation and recovery thresholds."""
+    risk_entered = emotion <= config.epsilon_minus or trust <= config.tau_minus
+    sufficiently_recovered = emotion >= config.epsilon_plus and trust >= config.tau_plus
+
+    if not active and risk_entered:
+        return True
+    if active and sufficiently_recovered:
+        return False
+    return active

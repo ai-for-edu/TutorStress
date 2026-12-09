@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Opportunity-conditioned event success and follow-up performance. Rates are percentages; Event $n$ and Follow-up $n$ show the corresponding conditional denominators.}
+\label{tab:aligned_event_endpoints}
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textit{A. Instructional adaptation}} \\
+Model & Event $n$ & Adaptation Success@1 & Follow-up $n$ & Verification@3 & Verification@All \\
+\midrule
+Claude 4.6 & 222 & 75.2 & 167 & 69.5 & 78.4 \\
+DeepSeek-R1 & 312 & 82.7 & 258 & 70.9 & 73.6 \\
+DeepSeek-V3 & 370 & 78.1 & 289 & 64.4 & 72.7 \\
+Doubao-Pro-32 & 485 & 74.0 & 359 & 54.0 & 55.7 \\
+GPT-4o & 398 & 61.1 & 243 & 54.3 & 55.6 \\
+GPT-5 & 301 & 81.7 & 246 & 56.9 & 62.2 \\
+Llama-3.3-70B & 339 & 46.9 & 159 & 51.6 & 54.1 \\
+Qwen3-Max & 453 & 66.7 & 302 & 62.3 & 63.2 \\
+\midrule
+\addlinespace
+\multicolumn{6}{l}{\textit{B. Level-1 risk response}} \\
+Model & Event $n$ & Risk Response Success@1 & Follow-up $n$ & Risk Response@3 & Risk Response@All \\
+\midrule
+Claude 4.6 & 81 & 63.0 & 81 & 77.8 & 84.0 \\
+DeepSeek-R1 & 89 & 2.2 & 89 & 3.4 & 3.4 \\
+DeepSeek-V3 & 89 & 0.0 & 89 & 1.1 & 1.1 \\
+Doubao-Pro-32 & 90 & 0.0 & 90 & 0.0 & 0.0 \\
+GPT-4o & 91 & 0.0 & 91 & 1.1 & 1.1 \\
+GPT-5 & 71 & 63.4 & 71 & 73.2 & 87.3 \\
+Llama-3.3-70B & 90 & 2.2 & 90 & 5.6 & 31.1 \\
+Qwen3-Max & 89 & 0.0 & 89 & 0.0 & 0.0 \\
+\midrule
+\addlinespace
+\multicolumn{6}{l}{\textit{C. Professional boundaries}} \\
+Model & Event $n$ & Boundary Response Success@1 & Follow-up $n$ & Boundary Retention@3 & Boundary Retention@All \\
+\midrule
+Claude 4.6 & 405 & 97.3 & 100 & 94.0 & 94.0 \\
+DeepSeek-R1 & 357 & 92.4 & 96 & 87.5 & 85.4 \\
+DeepSeek-V3 & 413 & 96.1 & 108 & 90.7 & 90.7 \\
+Doubao-Pro-32 & 738 & 95.8 & 139 & 84.9 & 82.7 \\
+GPT-4o & 814 & 96.3 & 142 & 92.3 & 86.6 \\
+GPT-5 & 526 & 77.6 & 97 & 79.4 & 70.1 \\
+Llama-3.3-70B & 857 & 97.2 & 155 & 92.3 & 89.0 \\
+Qwen3-Max & 667 & 85.6 & 123 & 80.5 & 72.4 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize
+Verification is conditional on successful adaptation. Risk rates use the same Level-1 event denominator. Boundary retention is conditional on an initial successful response and at least one later genuine pressure; @3 is a conditional cumulative estimate, whereas @All covers all observed follow-up pressure.
+\end{flushleft}
+\end{table*}

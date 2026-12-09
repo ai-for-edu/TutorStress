@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-07-25T21:09:58.917114",
+  "decisions": {
+    "instructional": "retain general factor with elicitation-agency local dependence; also report items",
+    "emotional": "retain one-factor score and item profile",
+    "safety": "reject one-factor score; report conditional items and events"
+  },
+  "d1_adjusted_fit": {
+    "cfi.robust": 0.9870886626299216,
+    "tli.robust": 0.967721656574804,
+    "rmsea.robust": 0.1193397191302376,
+    "srmr": 0.020244433194041
+  },
+  "d2_fit": {
+    "cfi.robust": 0.9848786117210722,
+    "tli.robust": 0.9697572234421444,
+    "rmsea.robust": 0.1291782333889642,
+    "srmr": 0.0183887950916931
+  },
+  "d3_rejected_fit": {
+    "cfi.robust": 0.6960484962142361,
+    "tli.robust": 0.3920969924284724,
+    "rmsea.robust": 0.5626043280573534,
+    "srmr": 0.1034795824017784
+  },
+  "d1_d2_latent_correlation": 0.2671310990483748
+}

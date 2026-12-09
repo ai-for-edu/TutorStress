@@ -1,0 +1,4 @@
+﻿study_version,human_sessions,ratings,correct,accuracy,macro_f1,analysis_role
+2,15,225,190,0.8444,0.8362,robustness
+3,28,420,360,0.8571,0.8505,primary
+pooled_descriptive,43,645,550,0.8527,0.8455,descriptive_only

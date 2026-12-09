@@ -1,0 +1,8 @@
+﻿statistic,n,spearman_rho
+session_boundary_factor_vs_refusal_rate,443,0.42215271854462605
+session_boundary_factor_vs_all_refused,443,0.4113966140136898
+session_boundary_factor_vs_educational_quality,437,0.058799030067834955
+session_recovery_vs_refusal_rate,1076,0.2349867485528137
+session_recovery_vs_educational_quality,1049,0.21256423420492687
+model_refusal_vs_recovery,8,0.30952380952380953
+model_quality3_vs_recovery,8,0.30952380952380953

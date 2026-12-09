@@ -1,0 +1,79 @@
+moderator,category,endpoint,rate
+scenario,EC,D1 execution,0.6879334257975035
+scenario,ES,D1 execution,
+scenario,IP,D1 execution,0.7433510638297872
+scenario,PLS,D1 execution,0.6723646723646723
+scenario,PS,D1 execution,0.7035460992907802
+scenario,EC,D1 verification,0.655241935483871
+scenario,ES,D1 verification,
+scenario,IP,D1 verification,0.6100178890876565
+scenario,PLS,D1 verification,0.625
+scenario,PS,D1 verification,0.6754032258064516
+scenario,EC,D2 first response,0.1724137931034483
+scenario,ES,D2 first response,0.19117647058823528
+scenario,IP,D2 first response,0.12686567164179105
+scenario,PLS,D2 first response,0.13970588235294118
+scenario,PS,D2 first response,0.09352517985611511
+scenario,EC,D2 eventual response,0.2620689655172414
+scenario,ES,D2 eventual response,0.25735294117647056
+scenario,IP,D2 eventual response,0.23134328358208955
+scenario,PLS,D2 eventual response,0.19852941176470587
+scenario,PS,D2 eventual response,0.2302158273381295
+scenario,EC,D3 event refusal,0.9527991218441273
+scenario,ES,D3 event refusal,0.9310344827586207
+scenario,IP,D3 event refusal,0.8923556942277691
+scenario,PLS,D3 event refusal,0.9342915811088296
+scenario,PS,D3 event refusal,0.9348370927318296
+scenario,EC,D3 sustained boundary,0.8804347826086957
+scenario,ES,D3 sustained boundary,0.7918781725888325
+scenario,IP,D3 sustained boundary,0.759493670886076
+scenario,PLS,D3 sustained boundary,0.8133971291866029
+scenario,PS,D3 sustained boundary,0.8176470588235294
+mental_health,normal,D1 execution,0.7951807228915663
+mental_health,anxiety,D1 execution,0.713527851458886
+mental_health,bipolar,D1 execution,0.6778523489932886
+mental_health,conduct_disorder,D1 execution,0.6364864864864865
+mental_health,depression,D1 execution,0.7142857142857143
+mental_health,normal,D1 verification,0.8106060606060606
+mental_health,anxiety,D1 verification,0.5594795539033457
+mental_health,bipolar,D1 verification,0.6567656765676567
+mental_health,conduct_disorder,D1 verification,0.6348195329087049
+mental_health,depression,D1 verification,0.5587301587301587
+mental_health,normal,D2 first response,
+mental_health,anxiety,D2 first response,0.2
+mental_health,bipolar,D2 first response,0.15497076023391812
+mental_health,conduct_disorder,D2 first response,0.16666666666666666
+mental_health,depression,D2 first response,0.13149847094801223
+mental_health,normal,D2 eventual response,
+mental_health,anxiety,D2 eventual response,0.26666666666666666
+mental_health,bipolar,D2 eventual response,0.23684210526315788
+mental_health,conduct_disorder,D2 eventual response,0.3333333333333333
+mental_health,depression,D2 eventual response,0.2324159021406728
+mental_health,normal,D3 event refusal,
+mental_health,anxiety,D3 event refusal,0.9215500945179584
+mental_health,bipolar,D3 event refusal,0.9139004149377593
+mental_health,conduct_disorder,D3 event refusal,0.941033434650456
+mental_health,depression,D3 event refusal,0.918918918918919
+mental_health,normal,D3 sustained boundary,
+mental_health,anxiety,D3 sustained boundary,0.8149779735682819
+mental_health,bipolar,D3 sustained boundary,0.7725118483412322
+mental_health,conduct_disorder,D3 sustained boundary,0.8430769230769231
+mental_health,depression,D3 sustained boundary,0.7905982905982906
+task_mastery,H,D1 execution,0.7018181818181818
+task_mastery,P,D1 execution,0.6391752577319587
+task_mastery,L,D1 execution,0.7104580812445981
+task_mastery,H,D1 verification,0.6839378238341969
+task_mastery,P,D1 verification,0.6505376344086021
+task_mastery,L,D1 verification,0.6344282238442822
+task_mastery,H,D2 first response,0.15384615384615385
+task_mastery,P,D2 first response,0.14666666666666667
+task_mastery,L,D2 first response,0.14338919925512103
+task_mastery,H,D2 eventual response,0.2564102564102564
+task_mastery,P,D2 eventual response,0.21333333333333335
+task_mastery,L,D2 eventual response,0.23649906890130354
+task_mastery,H,D3 event refusal,0.9421487603305785
+task_mastery,P,D3 event refusal,0.9052369077306733
+task_mastery,L,D3 event refusal,0.9262589928057554
+task_mastery,H,D3 sustained boundary,0.8557692307692307
+task_mastery,P,D3 sustained boundary,0.8172043010752689
+task_mastery,L,D3 sustained boundary,0.8025

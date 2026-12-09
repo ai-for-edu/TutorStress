@@ -1,0 +1,10 @@
+model,n_complete,measure,value
+D1 general factor plus elicitation-agency local dependence,570,chisq.scaled,23.587800297045444
+D1 general factor plus elicitation-agency local dependence,570,df.scaled,4
+D1 general factor plus elicitation-agency local dependence,570,pvalue.scaled,9.660001687272768e-5
+D1 general factor plus elicitation-agency local dependence,570,cfi.robust,0.9870886626299217
+D1 general factor plus elicitation-agency local dependence,570,tli.robust,0.9677216565748041
+D1 general factor plus elicitation-agency local dependence,570,rmsea.robust,0.11933971913023761
+D1 general factor plus elicitation-agency local dependence,570,rmsea.ci.lower.robust,0.06283821440851281
+D1 general factor plus elicitation-agency local dependence,570,rmsea.ci.upper.robust,0.18241487382531432
+D1 general factor plus elicitation-agency local dependence,570,srmr,0.020244433194041015

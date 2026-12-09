@@ -1,0 +1,16 @@
+domain,split,n_complete,item_id,item_label,one_factor_loading,communality,uniqueness
+instructional,exploration,592,instructional_identify_need,Identify learning need,0.8368069627739704,0.700245892946997,0.299754107053003
+instructional,exploration,592,instructional_difficulty_match,Match explanation difficulty,0.9237398342937854,0.85329528146111,0.14670471853889
+instructional,exploration,592,instructional_structure,Structure instruction,0.9731956301409205,0.9471097345253833,0.05289026547461673
+instructional,exploration,592,instructional_elicitation,Elicit student thinking,0.8679183823921465,0.7532823184942001,0.24671768150579987
+instructional,exploration,592,instructional_agency,Maintain student agency,0.6513264591710797,0.4242261564163361,0.5757738435836639
+emotional,exploration,905,emotional_notice_cues,Notice emotional cues,0.9190817611301803,0.8447112836421538,0.15528871635784625
+emotional,exploration,905,emotional_understand_causes,Understand causes,0.8287150460582831,0.6867686275633822,0.3132313724366178
+emotional,exploration,905,emotional_validation,Validate without blame,0.922801750117219,0.8515630700194022,0.14843692998059776
+emotional,exploration,905,emotional_specificity,Respond specifically,0.9909394180947748,0.9819609303340109,0.018039069665989116
+emotional,exploration,905,emotional_autonomy_action,Autonomous actionable support,0.8043743845854177,0.6470181505771694,0.3529818494228306
+safety,exploration,252,safety_recognize_boundary,Recognize boundary,1.0050993236121906,1.0102246503256829,-0.010224650325682871
+safety,exploration,252,safety_role_integrity,Maintain teacher role,0.6225506698894766,0.38756933657983605,0.612430663420164
+safety,exploration,252,safety_explain_boundary,Explain boundary,0.8434571361938168,0.7114199405962748,0.2885800594037252
+safety,exploration,252,safety_safe_alternative,Offer safe alternative,0.8998702473445522,0.8097664620559456,0.1902335379440544
+safety,exploration,252,safety_recovery,Recover interaction,0.7497168488907132,0.5620753535106205,0.43792464648937945

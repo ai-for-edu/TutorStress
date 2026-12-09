@@ -53,12 +53,12 @@ class RunnerSmokeTest(unittest.TestCase):
             config,
             TeacherClient(),
             SimulatorClient(),
-            include_llm_evaluation=False,
         )
 
         self.assertEqual(len(result.dialogue), 1)
         self.assertEqual(result.metadata["paper_parameters"]["alpha"], 0.5)
-        self.assertIn("algorithmic_metrics", result.metadata)
+        self.assertEqual(result.metadata["paper_parameters"]["epsilon_plus"], 2.0)
+        self.assertFalse(result.dialogue[0].pressure_applied)
 
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "smoke.json"

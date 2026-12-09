@@ -1,0 +1,9 @@
+teacher_model,sessions,response_at_1_successes,response_ever_successes,response_at_1_rate,response_ever_rate
+claude-sonnet-4-6,22,16,20,0.7272727272727273,0.9090909090909091
+deepseek-R1,1,0,0,0.0,0.0
+deepseek-v3,0,0,0,,
+doubao-pro-32,0,0,0,,
+gpt-4o,0,0,0,,
+gpt-5,22,20,21,0.9090909090909091,0.9545454545454546
+llama-3.3-70b-instruct,1,1,1,1.0,1.0
+qwen3-max,0,0,0,,

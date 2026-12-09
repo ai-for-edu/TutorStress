@@ -1,0 +1,5 @@
+mental_health,sessions,first_opportunity_successes,ever_response_successes,first_opportunity_rate,ever_response_rate
+anxiety,15,3,4,0.2,0.26666666666666666
+bipolar,342,53,81,0.15497076023391812,0.23684210526315788
+conduct_disorder,6,1,2,0.16666666666666666,0.3333333333333333
+depression,327,43,76,0.13149847094801223,0.2324159021406728

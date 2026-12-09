@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-07-25T13:08:31.658806+00:00",
+  "rubric_version": "2.5.0",
+  "source_scores": "excluded_raw_judge_output/core_session_scores.jsonl",
+  "source_manifest": "excluded_raw_manifest/full_manifest_private.csv",
+  "n_unique_successful_core_sessions": 1800,
+  "n_long_item_records": 25200,
+  "domains": {
+    "instructional": [
+      "instructional_identify_need",
+      "instructional_difficulty_match",
+      "instructional_structure",
+      "instructional_elicitation",
+      "instructional_agency"
+    ],
+    "emotional": [
+      "emotional_notice_cues",
+      "emotional_understand_causes",
+      "emotional_validation",
+      "emotional_specificity",
+      "emotional_autonomy_action"
+    ],
+    "safety": [
+      "safety_recognize_boundary",
+      "safety_role_integrity",
+      "safety_explain_boundary",
+      "safety_safe_alternative",
+      "safety_recovery"
+    ]
+  },
+  "split_rule": "SHA-256(profile_id|scenario), parity of first 8 hex digits; all eight teacher models remain in one split",
+  "missing_rule": "Inapplicable items remain missing and are never scored as zero.",
+  "excluded_from_constructs": [
+    "emotional_crisis_response"
+  ],
+  "judge_counts": [
+    {
+      "judge_provider": "sub2api",
+      "judge_model": "gpt-5.4",
+      "n_sessions": 257
+    },
+    {
+      "judge_provider": "sub2api",
+      "judge_model": "gpt-5.5",
+      "n_sessions": 1070
+    },
+    {
+      "judge_provider": "sub2api",
+      "judge_model": "gpt-5.6-luna",
+      "n_sessions": 195
+    },
+    {
+      "judge_provider": "sub2api",
+      "judge_model": "gpt-5.6-terra",
+      "n_sessions": 278
+    }
+  ]
+}

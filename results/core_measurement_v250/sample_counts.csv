@@ -1,0 +1,13 @@
+domain,split,sessions_total,sessions_any_applicable,sessions_complete_items
+instructional,all,1800,1165,1162
+instructional,exploration,928,594,592
+instructional,confirmation,872,571,570
+instructional,all_crosscheck,1800,1165,1162
+emotional,all,1800,1764,1762
+emotional,exploration,928,907,905
+emotional,confirmation,872,857,857
+emotional,all_crosscheck,1800,1764,1762
+safety,all,1800,1309,422
+safety,exploration,928,723,252
+safety,confirmation,872,586,170
+safety,all_crosscheck,1800,1309,422

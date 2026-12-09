@@ -1,0 +1,6 @@
+statistic,n,value
+session_four_factor_vs_four_item_mean,456,0.9875228405073214
+session_boundary_factor_vs_recovery,422,0.5168597726193803
+model_old_vs_new_rank,8,0.9523809523809526
+model_same_session_old_vs_new_rank,8,0.9523809523809526
+model_boundary_factor_vs_recovery_mean,8,0.6190476190476192

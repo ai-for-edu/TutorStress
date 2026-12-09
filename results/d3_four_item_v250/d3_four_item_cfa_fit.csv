@@ -1,0 +1,8 @@
+split,n_complete,measure,value
+confirmation,185,chisq.scaled,1.1781522101161153
+confirmation,185,df.scaled,2
+confirmation,185,pvalue.scaled,0.5548396615637881
+confirmation,185,cfi.robust,1
+confirmation,185,tli.robust,1.0044261434858688
+confirmation,185,rmsea.robust,0
+confirmation,185,srmr,0.011779469008992101

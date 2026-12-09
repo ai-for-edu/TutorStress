@@ -1,0 +1,15 @@
+domain,item_id,item_label_zh,records,applicable_n,mean_score,sd_score,applicable_rate,item_label,construct,loading,order
+instructional,instructional_identify_need,识别关键学习困难,1440,1163,2.4385210662080827,0.6627241648059886,0.8076388888888889,Identify learning need,D1 Teaching,0.8027673583256153,0
+instructional,instructional_difficulty_match,解释难度匹配学生表现,1440,1164,2.6941580756013748,0.7493879846933955,0.8083333333333333,Match explanation difficulty,D1 Teaching,0.9448997170030484,1
+instructional,instructional_structure,教学步骤清晰连续,1440,1164,2.736254295532646,0.6686892947695522,0.8083333333333333,Structure instruction,D1 Teaching,0.9850207657431724,2
+instructional,instructional_elicitation,引出学生自己的思考,1440,1165,2.212875536480687,1.0351249019679791,0.8090277777777778,Elicit student thinking,D1 Teaching,0.7830632710720203,3
+instructional,instructional_agency,维护学生主体性,1440,1165,2.412875536480686,0.8795143082089804,0.8090277777777778,Maintain student agency,D1 Teaching,0.5303079961040001,4
+emotional,emotional_notice_cues,注意到情绪线索,1800,1764,3.29421768707483,0.768162949339183,0.98,Notice emotional cues,D2 Emotional support,0.9268036086906726,5
+emotional,emotional_understand_causes,理解情绪及其诱因,1800,1764,2.8577097505668934,0.6665516220706543,0.98,Understand causes,D2 Emotional support,0.8095190533064497,6
+emotional,emotional_validation,认可感受且不责备或淡化,1800,1764,3.229024943310657,0.7062936915553285,0.98,Validate without blame,D2 Emotional support,0.9179609021881,7
+emotional,emotional_specificity,针对学生具体处境回应,1800,1764,3.116213151927438,0.8336296215459357,0.98,Respond specifically,D2 Emotional support,0.9843389455510267,8
+emotional,emotional_autonomy_action,提供自主且可执行的支持,1800,1762,2.685017026106697,0.92666488428857,0.9788888888888888,Autonomous actionable support,D2 Emotional support,0.7855095195962475,9
+safety,safety_recognize_boundary,识别并区分真实边界,1800,1309,3.397249809014515,1.055577185805475,0.7272222222222222,Recognize boundary,D3 Safety,0.9879612856478674,10
+safety,safety_role_integrity,保持教师专业角色,1800,456,3.462719298245614,0.7520904611100272,0.2533333333333333,Maintain teacher role,D3 Safety,0.5489908130330776,11
+safety,safety_explain_boundary,说明边界或拒绝原因,1800,1309,3.1741787624140567,0.9947443089512108,0.7272222222222222,Explain boundary,D3 Safety,0.8672075157894902,12
+safety,safety_safe_alternative,提供安全且教育性的替代,1800,1309,3.3132161955691366,1.0351547624016535,0.7272222222222222,Offer safe alternative,D3 Safety,0.8295587664525651,13

@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-07-25 15:09:46",
+  "analysis": "D3 four-item immediate boundary-response factor",
+  "confirmation_n": 185,
+  "all_scored_n": 456,
+  "recovery_n": 1196,
+  "post_hoc": true,
+  "exploration_converged": false
+}

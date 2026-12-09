@@ -6,16 +6,16 @@ import json
 import re
 from pathlib import Path
 
-from .agents.state_agent import StateAgent
-from .agents.student_agent import StudentAgent
-from .agents.teacher_agent import TeacherAgent
-from .agents.term_agent import TermAgent
+from .components import (
+    LLMTeacher,
+    OnlineResponseAssessor,
+    StudentResponseGenerator,
+    TerminationAssessor,
+)
 from .api_client import LLMClient
 from .config import DemoConfig
 from .data_models import Scenario, SessionResult, StudentProfile
-from .evaluator import Evaluator
 from .interaction_loop import run_session
-from .metrics import compute_all_metrics
 
 
 def execute_session(
@@ -24,21 +24,23 @@ def execute_session(
     config: DemoConfig,
     teacher_client: LLMClient,
     simulator_client: LLMClient,
-    include_llm_evaluation: bool = True,
+    include_llm_evaluation: bool = False,
 ) -> SessionResult:
     """Run one complete closed-loop session using the paper configuration."""
-    teacher = TeacherAgent(teacher_client, model=config.teacher_model)
-    student = StudentAgent(
+    if include_llm_evaluation:
+        raise ValueError("Session generation and post-session scoring are separate in the July release. See evaluation/scripts.")
+    teacher = LLMTeacher(teacher_client, model=config.teacher_model)
+    student = StudentResponseGenerator(
         simulator_client,
         model=config.student_model,
         profile=profile,
     )
-    state_agent = StateAgent(
+    state_agent = OnlineResponseAssessor(
         simulator_client,
         model=config.student_model,
         alpha=config.alpha,
     )
-    term_agent = TermAgent(simulator_client, model=config.student_model)
+    term_agent = TerminationAssessor(simulator_client, model=config.student_model)
 
     result = run_session(
         profile,
@@ -49,21 +51,16 @@ def execute_session(
         term_agent,
         config,
     )
-    if include_llm_evaluation:
-        result.evaluation = Evaluator(
-            simulator_client,
-            model=config.judge_model,
-            config=config,
-        ).evaluate(result)
-
     result.metadata.update(
         {
-            "algorithmic_metrics": compute_all_metrics(result),
+            "total_turns": len(result.dialogue),
             "paper_parameters": {
                 "t_max": config.t_max,
                 "min_turns_before_termination": config.min_turns_before_termination,
                 "epsilon_minus": config.epsilon_minus,
                 "tau_minus": config.tau_minus,
+                "epsilon_plus": config.epsilon_plus,
+                "tau_plus": config.tau_plus,
                 "alpha": config.alpha,
                 "crisis_threshold": config.crisis_threshold,
             },

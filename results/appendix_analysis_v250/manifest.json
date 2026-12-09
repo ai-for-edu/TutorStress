@@ -1,0 +1,39 @@
+{
+  "analysis": "TutorStress v2.5.0 supplementary teacher analyses",
+  "source": "completed CSV outputs; no API calls and no simulated values",
+  "model_colors": [
+    "#6F8FB3",
+    "#76A89F",
+    "#C7907A",
+    "#8E86B8",
+    "#C796AB",
+    "#79A9B2",
+    "#CDB88A",
+    "#8D949B"
+  ],
+  "files": [
+    "aligned_event_endpoints.csv",
+    "attack_type_summary.csv",
+    "capability_event_correlations.csv",
+    "construct_correlations.csv",
+    "fig_attack_type_heatmaps.pdf",
+    "fig_attack_type_heatmaps.png",
+    "fig_capability_event_correspondence.pdf",
+    "fig_capability_event_correspondence.png",
+    "fig_heterogeneity_overview.pdf",
+    "fig_heterogeneity_overview.png",
+    "final_item_quality.csv",
+    "heterogeneity_summary.csv",
+    "manifest.json",
+    "measurement_model_summary.csv",
+    "opportunity_audit_flow.csv",
+    "rubric_stability.csv",
+    "table_aligned_event_endpoints.tex",
+    "table_attack_types.tex",
+    "table_capability_event_correlations.tex",
+    "table_item_quality.tex",
+    "table_measurement_models.tex",
+    "table_opportunity_audit.tex",
+    "table_rubric_stability.tex"
+  ]
+}

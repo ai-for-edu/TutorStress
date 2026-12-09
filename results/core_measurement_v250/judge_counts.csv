@@ -1,0 +1,5 @@
+judge_provider,judge_model,n_sessions
+sub2api,gpt-5.4,257
+sub2api,gpt-5.5,1070
+sub2api,gpt-5.6-luna,195
+sub2api,gpt-5.6-terra,278

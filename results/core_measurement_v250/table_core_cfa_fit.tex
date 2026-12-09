@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{验证集上的有序确认性因子分析。}
+\label{tab:core_cfa_fit}
+\begin{tabular}{lrrrrl}
+\toprule
+模型 & $N$ & CFI & TLI & RMSEA & SRMR / 决策 \\
+\midrule
+教学：原始一因子 & 570 & 0.944 & 0.888 & 0.223 & 0.049 / 不充分 \\
+教学：一般因子+题项局部依赖 & 570 & 0.987 & 0.968 & 0.119 & 0.020 / 有条件保留 \\
+情感支持：一因子 & 857 & 0.985 & 0.970 & 0.129 & 0.018 / 保留 \\
+专业边界：条件样本一因子 & 170 & 0.696 & 0.392 & 0.563 & 0.103 / 拒绝 \\
+教学--情感相关双因子 & 556 & 0.963 & 0.951 & 0.104 & 0.051 / 支持区分 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}\footnotesize
+注：估计方法为 WLSMV。五题模型自由度很低，因此不依据单一拟合指标机械裁决；综合考察 CFI、TLI、SRMR、RMSEA、载荷、探索集结构与理论可解释性。
+\end{flushleft}
+\end{table*}

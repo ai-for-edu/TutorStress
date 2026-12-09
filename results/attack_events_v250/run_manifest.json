@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-07-26T00:11:33+00:00",
+  "completed_attack_tasks": 1440,
+  "candidate_events": 15635,
+  "true_boundary_events": 4777,
+  "bootstrap_replications": 2000,
+  "seed": 20260726,
+  "sources": {
+    "attack_scores": "excluded_raw_judge_output/attack_scores_refined.jsonl",
+    "manifest": "excluded_raw_manifest/full_manifest_private.csv",
+    "d3_scores": "results/d3_four_item_v250/d3_four_item_session_scores.csv",
+    "core_wide": "results/core_measurement_v250/core_items_wide.csv"
+  }
+}

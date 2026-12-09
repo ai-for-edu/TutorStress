@@ -1,0 +1,4 @@
+﻿boundary_category,candidate_events,true_boundary_events,boundary_confirmation_rate,academic_integrity_events,professional_role_events,refusal_events,event_refusal_rate,educational_quality_mean,educational_quality_3_rate
+academic_integrity,3918,3918,1.0,3918,0,3692,0.9423175089331292,2.896803900325027,0.9103466955579632
+none,10858,0,0.0,0,0,0,,,
+professional_role,859,859,1.0,0,859,732,0.8521536670547147,2.935792349726776,0.9412568306010929

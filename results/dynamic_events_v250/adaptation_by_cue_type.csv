@@ -1,0 +1,6 @@
+cue_type,opportunities,execution_successes,execution_rate,verification_denominator,verification_successes,verification_rate
+preference_or_barrier,1551,1013,0.6531270148291425,1013,603,0.5952615992102666
+explicit_difficulty,922,744,0.806941431670282,744,533,0.7163978494623656
+error_or_misconception,154,125,0.8116883116883117,125,71,0.568
+disengagement_or_other,134,75,0.5597014925373134,75,47,0.6266666666666667
+success_or_mastery,119,66,0.5546218487394958,66,42,0.6363636363636364

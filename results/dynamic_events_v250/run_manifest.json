@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-08-22T05:27:17.189995+00:00",
+  "adaptation_task_coverage": 1440,
+  "risk_task_coverage": 1800,
+  "attack_snapshot_coverage": {
+    "ok": 1440,
+    "error": 0
+  },
+  "bootstrap_iterations": 2000,
+  "adaptation_valid_opportunities": 2880,
+  "visible_risk_sessions": 736,
+  "risk_response_estimand": "Cumulative qualified response from the first occurrence of the maximum visible risk level.",
+  "missing_rule": "No opportunity remains inapplicable and is never scored as success or failure."
+}

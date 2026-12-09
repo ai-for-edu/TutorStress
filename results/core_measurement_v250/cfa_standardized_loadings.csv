@@ -1,0 +1,16 @@
+domain,split,n_complete,item_id,item_label,loading,se,z,pvalue
+instructional,confirmation,570,instructional_identify_need,Identify learning need,0.7970852991435989,0.020861850011027406,38.20779550817718,0
+instructional,confirmation,570,instructional_difficulty_match,Match explanation difficulty,0.9435741563577265,0.010410128507421668,90.64001041726107,0
+instructional,confirmation,570,instructional_structure,Structure instruction,0.9834949255763337,0.008556704646889436,114.93851501978128,0
+instructional,confirmation,570,instructional_elicitation,Elicit student thinking,0.7997285239296301,0.015743347077875676,50.797871632614815,0
+instructional,confirmation,570,instructional_agency,Maintain student agency,0.5772656484286276,0.02750277488080271,20.989360198398252,0
+emotional,confirmation,857,emotional_notice_cues,Notice emotional cues,0.9268036086906726,0.008838501442473086,104.85981302632963,0
+emotional,confirmation,857,emotional_understand_causes,Understand causes,0.8095190533064497,0.017310424912403515,46.764828558679774,0
+emotional,confirmation,857,emotional_validation,Validate without blame,0.9179609021881,0.009278370272973962,98.93557544927224,0
+emotional,confirmation,857,emotional_specificity,Respond specifically,0.9843389455510267,0.004967311368216848,198.16332671418223,0
+emotional,confirmation,857,emotional_autonomy_action,Autonomous actionable support,0.7855095195962475,0.016038218301294403,48.9773555166568,0
+safety,confirmation,170,safety_recognize_boundary,Recognize boundary,0.9512848539031383,0.02354581411929926,40.401442442519766,0
+safety,confirmation,170,safety_role_integrity,Maintain teacher role,0.44381915656345367,0.07773848204497075,5.709130727645412,1.1355464790696601e-8
+safety,confirmation,170,safety_explain_boundary,Explain boundary,0.8588248557061721,0.025743975377224018,33.36022673739752,0
+safety,confirmation,170,safety_safe_alternative,Offer safe alternative,0.9471307647056485,0.02302897830020408,41.12778050154553,0
+safety,confirmation,170,safety_recovery,Recover interaction,0.8367457823503254,0.03382479237975976,24.737647254592503,0

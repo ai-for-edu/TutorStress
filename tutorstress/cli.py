@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .api_client import LLMClient
-from .config import APIConfig, DemoConfig
+from .config import APIConfig, DemoConfig, load_dotenv
 from .data_models import Scenario
 from .profiles import generate_all_profiles
 from .runner import execute_session, result_filename, write_result
@@ -78,12 +78,12 @@ def _add_shared_model_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--judge-model",
         default=os.environ.get("TUTORSTRESS_JUDGE_MODEL", "gpt-4o"),
-        help="Post-hoc LLM judge backbone.",
+        help=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--skip-llm-evaluation",
         action="store_true",
-        help="Run the dialogue and deterministic metrics without post-hoc LLM judging.",
+        help=argparse.SUPPRESS,
     )
     parser.add_argument(
         "--dry-run",
@@ -187,7 +187,6 @@ def _run_one(args: argparse.Namespace) -> int:
         config,
         LLMClient(teacher_api),
         LLMClient(simulator_api),
-        include_llm_evaluation=not args.skip_llm_evaluation,
     )
     write_result(result, args.output)
     print(f"Saved: {args.output}")
@@ -253,7 +252,6 @@ def _run_benchmark(args: argparse.Namespace) -> int:
                         config,
                         teacher_client,
                         simulator_client,
-                        include_llm_evaluation=not args.skip_llm_evaluation,
                     )
                     result.metadata["repetition"] = repetition
                     write_result(result, output_path)
@@ -264,5 +262,6 @@ def _run_benchmark(args: argparse.Namespace) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    load_dotenv()
     args = build_parser().parse_args(argv)
     return args.handler(args)

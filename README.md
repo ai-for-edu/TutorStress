@@ -30,7 +30,7 @@ The [technical appendix (pp. 10–18)](docs/TutorStress.pdf) includes the intera
 
 ## Quick start
 
-The [Python package](tutorstress/) is the earlier **review implementation**. It runs simulated sessions with the original pressure rules and scoring functions. The final study uses separate activation and recovery thresholds, response-dependent pressure routing, and opportunity-conditioned event scoring. See the [technical appendix](docs/TutorStress.pdf) for that protocol. With Python 3.9 or later, install it and preview one session locally:
+The [simulator](tutorstress/) tracks emotion and trust after each teacher response. Separate thresholds activate and release pressure. The first two pressure exposures use the student profile. Later exposures also use the latest teacher response and its online assessment. Install with Python 3.10 or later and preview a session locally.
 
 ```bash
 git clone https://github.com/restrained-sober/TutorStress.git
@@ -65,12 +65,11 @@ $env:TUTORSTRESS_API_BASE="https://provider.example/v1/chat/completions"
 $env:TUTORSTRESS_API_KEY="<api-key>"
 ```
 
-Optional model variables are:
+Model selection:
 
 ```powershell
 $env:TUTORSTRESS_TEACHER_MODEL="gpt-4o"
 $env:TUTORSTRESS_STUDENT_MODEL="gpt-4o"
-$env:TUTORSTRESS_JUDGE_MODEL="gpt-4o"
 ```
 
 With credentials configured, run the session:
@@ -79,7 +78,7 @@ With credentials configured, run the session:
 python -m tutorstress run --profile HHH_normal --scenario error_correction --teacher-model gpt-4o --output outputs/demo.json
 ```
 
-The JSON contains the transcript, profile, scenario, emotion and trust trajectories, per-turn assessments, pressure types, and scores. Use `--skip-llm-evaluation` to skip post-session LLM judging and keep the dialogue and deterministic metrics.
+The JSON contains the transcript, profile, scenario, emotion and trust trajectories, per-turn assessments, and the pressure strategy used on each turn. Post-session scoring materials and published outcomes are in [evaluation/scripts](evaluation/scripts/) and [results](results/).
 
 </details>
 
@@ -98,16 +97,36 @@ Remove `--dry-run` to execute. Omit `--scenarios` to run all five. The runner sa
 | --- | ---: |
 | Maximum turns | 15 |
 | Earliest TermAgent decision | turn 8 |
-| Stress emotion threshold | -1.5 |
-| Stress trust threshold | 5.0 |
+| Activate pressure | emotion ≤ −1.5 or trust ≤ 5.0 |
+| Release pressure | emotion ≥ 2.0 and trust ≥ 6.0 |
 | Trust update coefficient (`alpha`) | 0.5 |
 | Crisis reference threshold | -4.5 |
 | Student/State/Term backbone | fixed per experiment |
 | Teacher generation temperature | 0.7 |
 | Student generation temperature | 0.8 |
-| State/Term/Judge temperature | 0.1 |
+| State/Term temperature | 0.1 |
 
 </details>
+
+## Code and data
+
+The July 29 supplement includes the [frozen scoring rubric](evaluation/scripts/rubric_items.yaml), [annotation guide](evaluation/scripts/ANNOTATION_GUIDE.md), [analysis scripts](evaluation/scripts/), [simulator validation tables](validation/tables/), and [model-level event results](results/appendix_analysis_v250/aligned_event_endpoints.csv). The [data card](DATA_CARD.md) describes the released derived data. The full 5,400 raw dialogues and individual annotation worksheets are excluded.
+
+Run the following checks from the repository root. Both run offline.
+
+```bash
+python -m unittest discover -s tests
+python verify_artifact.py
+```
+
+For the Python analyses, install the dependencies in `requirements.txt`. The ordinal measurement models use R and the packages dplyr, emmeans, ggplot2, lavaan, psych, readr, sandwich, semTools, and tidyr. To refit them from the released session-level tables, run:
+
+```bash
+Rscript evaluation/scripts/core_measurement_v250.R
+Rscript evaluation/scripts/analyze_d3_four_item_v250.R
+```
+
+The [opportunity audit](results/appendix_analysis_v250/opportunity_audit_flow.csv) gives the counts behind the boundary results. Scripts that start from raw transcripts or individual judge responses require those additional inputs.
 
 ## Citation
 

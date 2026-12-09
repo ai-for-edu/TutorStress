@@ -1,7 +1,8 @@
-from .data_models import (
+from itertools import product
+from tutorstress.data_models import (
     KnowledgeState, MasteryTier, MentalHealthType, StudentProfile,
 )
-from .config import INITIAL_STATES
+from tutorstress.config import INITIAL_STATES
 
 
 SINGLE_MENTAL_HEALTH_TYPES = [

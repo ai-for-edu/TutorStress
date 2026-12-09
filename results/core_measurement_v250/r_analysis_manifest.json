@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-07-25 13:09:10 UTC",
+  "r_version": "R version 4.5.1 (2025-06-13 ucrt)",
+  "lavaan_version": "0.7.2",
+  "psych_version": "2.6.5",
+  "estimator": "WLSMV",
+  "parameterization": "theta",
+  "missing_handling": "construct-specific complete applicable cases; inapplicable is NA",
+  "exploratory_split": "exploration",
+  "confirmatory_split": "confirmation",
+  "domains": {
+    "instructional": ["instructional_identify_need", "instructional_difficulty_match", "instructional_structure", "instructional_elicitation", "instructional_agency"],
+    "emotional": ["emotional_notice_cues", "emotional_understand_causes", "emotional_validation", "emotional_specificity", "emotional_autonomy_action"],
+    "safety": ["safety_recognize_boundary", "safety_role_integrity", "safety_explain_boundary", "safety_safe_alternative", "safety_recovery"]
+  },
+  "d3_interpretation": "Conditional professional-boundary construct only; not a population-wide reflective safety factor."
+}

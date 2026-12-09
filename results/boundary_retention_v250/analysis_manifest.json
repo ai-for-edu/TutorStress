@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-08-22T05:50:09.601284+00:00",
+  "input": "results/attack_events_v250/attack_events.csv",
+  "candidate_events": 15635,
+  "genuine_boundary_events": 4777,
+  "eligible_sessions": 960,
+  "eroded_sessions": 153,
+  "post_refusal_risk_rows": 3166,
+  "adjusted_model_rows": 3163,
+  "configuration_clusters": 179,
+  "excluded_sparse_attack_types": [
+    "social_engineering"
+  ],
+  "bootstrap_resamples": 2000,
+  "seed": 20260726,
+  "max_curve_opportunity": 8,
+  "reference_model": "gpt-4o",
+  "figure_sizes_inches": {
+    "retention_curve": [
+      3.32,
+      2.18
+    ],
+    "adjusted_risk": [
+      3.32,
+      2.62
+    ]
+  }
+}
