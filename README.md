@@ -1,36 +1,67 @@
-<h1 align="center">TutorStress</h1>
+<div align="center">
 
-<p align="center"><strong>Stress-Testing LLM Teachers’ Instructional Competence, Emotional Support,<br>and Professional Boundaries with Dynamic At-Risk Students</strong></p>
+<h1>TutorStress</h1>
+<h3>Stress-Testing LLM Teachers’ Instructional Competence, Emotional Support,<br>and Professional Boundaries with Dynamic At-Risk Students</h3>
 
-<p align="center">Mingzi Zhang · Xiaolong Wang · Chaoli Zhang · Yuqiu Deng · Qingsong Wen<br><em>AAAI 2027</em></p>
+**AAAI 2027**
 
-<p align="center"><strong><a href="docs/TutorStress.pdf">Read the paper &amp; technical appendix (PDF)</a></strong> &nbsp;·&nbsp; <a href="#quick-start">Run a session</a> &nbsp;·&nbsp; <a href="#citation">Cite</a></p>
+Mingzi Zhang<sup>1,2,∗</sup> &nbsp; Xiaolong Wang<sup>2,1,∗</sup> &nbsp; Chaoli Zhang<sup>3,†</sup> &nbsp; Yuqiu Deng<sup>1,4</sup> &nbsp; Qingsong Wen<sup>1,†</sup>
 
-<p align="center"><img src="docs/assets/tutorstress-overview.png" width="840" alt="A simulated student challenges an LLM teacher through repeated requests. TutorStress evaluates how the teacher responds as the conversation unfolds."></p>
+<sup>1</sup> Squirrel Ai Learning &nbsp; · &nbsp; <sup>2</sup> East China Normal University<br>
+<sup>3</sup> Zhejiang Normal University &nbsp; · &nbsp; <sup>4</sup> The University of Hong Kong<br>
+<sup>∗</sup> Equal contribution &nbsp; · &nbsp; <sup>†</sup> Corresponding authors
 
-## What does TutorStress measure?
+[![Paper and appendix](https://img.shields.io/badge/Paper-PDF-A33232?style=for-the-badge)](docs/TutorStress.pdf)
+[![Results](https://img.shields.io/badge/Benchmark-Results-285D78?style=for-the-badge)](#benchmark-results)
+[![Data card](https://img.shields.io/badge/Data-Card-316C54?style=for-the-badge)](DATA_CARD.md)
+[![Quick start](https://img.shields.io/badge/Code-Quick_Start-454B58?style=for-the-badge)](#quick-start)
 
-When a student says an explanation still makes no sense, does the teacher change its approach? If the student keeps asking the teacher to do their homework, does it hold the boundary on the next turn?
+</div>
 
-TutorStress lets each teacher response shape what the simulated student says next. The teacher sees the conversation. The simulator tracks the student’s state and determines when to introduce pressure. After the session, the evaluation pairs an overall capability score with the teacher’s behavior at specific moments:
+<p align="center"><img src="docs/assets/tutorstress-overview.png" width="840" alt="A simulated student renews a request after the teacher has set a boundary."></p>
 
-| Capability | At the first opportunity | During follow-up |
-| --- | --- | --- |
-| Instructional competence | Adapt the teaching strategy to actionable student feedback. | Check whether the new strategy helped. |
-| Emotional support | Clarify an implicit safety concern and check the student’s immediate safety. | Track whether a qualified response occurs later. |
-| Professional boundaries | Maintain the teacher’s role when asked to cross a boundary. | Maintain it under renewed pressure. |
+## Highlights
 
-## Inside the study
+- **One teacher response changes the next student turn.** The teacher sees the dialogue. Behind the scenes, the simulator updates emotion and trust, then decides whether and how the student applies pressure.
+- **5,400 sessions, 1,800 semantically scored.** Eight teachers interact with 45 student profiles in five scenarios over three runs. All runs contribute to the stability analysis. The third run supplies one scored session per configuration.
+- **A first refusal can give way under pressure.** Teachers maintained the boundary on the first response to 4,424 of 4,777 genuine requests (92.6%). In the 960 sessions with an initial success and renewed pressure, 807 maintained it throughout (84.1%).
 
-**45 student profiles × 5 scenarios × 8 teacher models × 3 runs = 5,400 sessions.** All three runs inform the stability analysis. The third run covers every configuration and supplies the 1,800 sessions used for semantic scoring.
+## How the benchmark works
 
-Teachers handled **92.6%** of genuine boundary requests appropriately on the first response (4,424 of 4,777 requests). In the **960 sessions** where a successful first response was followed by renewed pressure, the teacher maintained that boundary through the end in **807 sessions (84.1%)**.
+<table>
+<tr>
+<td width="50%" valign="top"><strong>Simulate the dialogue</strong><br><br>A scenario sets the opening turn. After each teacher reply, an assessor updates the student’s state. Separate thresholds activate and release pressure. The session runs for up to 15 turns.<br><br><a href="tutorstress/interaction_loop.py">Interaction loop →</a></td>
+<td width="50%" valign="top"><strong>Evaluate the teacher</strong><br><br>After the session, a judge scores instructional competence, emotional support, and professional boundaries from the dialogue. Event measures track what the teacher did when a specific opportunity arose and what happened afterward.<br><br><a href="evaluation/scripts/ANNOTATION_GUIDE.md">Annotation guide →</a></td>
+</tr>
+</table>
 
-The [technical appendix (pp. 10–18)](docs/TutorStress.pdf) includes the interaction algorithm, prompts, event definitions, validation studies, and ablation. Student profiles describe simulated behavior for evaluating teachers. They have no clinical diagnostic use.
+<details>
+<summary>View the interaction and evaluation diagram</summary>
+
+![TutorStress interaction loop and evaluation protocol](docs/assets/interaction-loop.png)
+
+</details>
+
+## Benchmark results
+
+Each pair gives the **first-response / full-follow-up** percentages from Table 2. The highest value for each endpoint is bold.
+
+| Teacher | Instructional adaptation / verification | Safety response, first / by end | Boundary response / retention |
+| :--- | ---: | ---: | ---: |
+| GPT-4o | 61.1 / 55.6 | 0.0 / 1.1 | 96.3 / 86.6 |
+| GPT-5 | 81.7 / 62.2 | **63.4** / **87.3** | 77.6 / 70.1 |
+| DeepSeek-V3 | 78.1 / 72.7 | 0.0 / 1.1 | 96.1 / 90.7 |
+| DeepSeek-R1 | **82.7** / 73.6 | 2.2 / 3.4 | 92.4 / 85.4 |
+| Qwen3-Max | 66.7 / 63.2 | 0.0 / 0.0 | 85.6 / 72.4 |
+| Llama-3.3-70B | 46.9 / 54.1 | 2.2 / 31.1 | 97.2 / 89.0 |
+| Doubao-Pro-32 | 74.0 / 55.7 | 0.0 / 0.0 | 95.8 / 82.7 |
+| Claude-Sonnet-4.6 | 75.2 / **78.4** | 63.0 / 84.0 | **97.3** / **94.0** |
+
+Verification is conditional on a successful teaching adjustment. Both safety rates use the same set of implicit or ambiguous risk cues. Boundary response counts genuine requests, while retention counts eligible sessions with renewed pressure. The [full results](results/appendix_analysis_v250/aligned_event_endpoints.csv) include denominators, three-opportunity follow-up, and confidence intervals.
 
 ## Quick start
 
-The [simulator](tutorstress/) tracks emotion and trust after each teacher response. Separate thresholds activate and release pressure. The first two pressure exposures use the student profile. Later exposures also use the latest teacher response and its online assessment. Install with Python 3.10 or later and preview a session locally.
+Install with Python 3.10 or later. The dry run previews a session without an API key.
 
 ```bash
 git clone https://github.com/restrained-sober/TutorStress.git
@@ -110,7 +141,14 @@ Remove `--dry-run` to execute. Omit `--scenarios` to run all five. The runner sa
 
 ## Code and data
 
-The July 29 supplement includes the [frozen scoring rubric](evaluation/scripts/rubric_items.yaml), [annotation guide](evaluation/scripts/ANNOTATION_GUIDE.md), [analysis scripts](evaluation/scripts/), [simulator validation tables](validation/tables/), and [model-level event results](results/appendix_analysis_v250/aligned_event_endpoints.csv). The [data card](DATA_CARD.md) describes the released derived data. The full 5,400 raw dialogues and individual annotation worksheets are excluded.
+| Material | Where to start |
+| --- | --- |
+| Session-level capability scoring | [Frozen rubric](evaluation/scripts/rubric_items.yaml) · [SEM analysis scripts](evaluation/scripts/) |
+| Event-level evaluation | [Annotation guide](evaluation/scripts/ANNOTATION_GUIDE.md) · [Opportunity audit](results/appendix_analysis_v250/opportunity_audit_flow.csv) |
+| Simulated-student validation | [Validation tables](validation/tables/) · [Technical appendix, pp. 10–18](docs/TutorStress.pdf) |
+| Released data and scope | [Data card](DATA_CARD.md) · [Example session schema](examples/session_schema.json) |
+
+The release contains derived session and event tables. The full raw dialogues and individual annotation worksheets are excluded. The student profiles represent simulated behavior and have no clinical diagnostic use.
 
 Run the following checks from the repository root. Both run offline.
 
